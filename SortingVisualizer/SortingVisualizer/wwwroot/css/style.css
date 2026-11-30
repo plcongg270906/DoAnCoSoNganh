@@ -21,27 +21,29 @@
     --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
-    :root[data-theme="light"] {
-        color-scheme: light;
-        --bg: #f8f6ff;
-        --text: #1b1f36;
-        --muted: #4f5674;
-        --bar: #6d28d9;
-        --compare: #0e7490;
-        --swap: #be185d;
-        --sorted: #047857;
-        --flag: #b45309;
-        --on-accent: #fff;
-        --surface: rgba(255, 255, 255, .72);
-        --surface-strong: rgba(255, 255, 255, .92);
-        --edge: rgba(28, 32, 53, .11);
-        --code-bg: rgba(246, 244, 255, .9);
-        --shadow: rgba(76, 60, 160, .12);
-        --ring: #6d28d9;
-    }
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f8f6ff;
+    --text: #1b1f36;
+    --muted: #4f5674;
+    --bar: #6d28d9;
+    --compare: #0e7490;
+    --swap: #be185d;
+    --sorted: #047857;
+    --flag: #b45309;
+    --on-accent: #fff;
+    --surface: rgba(255, 255, 255, .72);
+    --surface-strong: rgba(255, 255, 255, .92);
+    --edge: rgba(28, 32, 53, .11);
+    --code-bg: rgba(246, 244, 255, .9);
+    --shadow: rgba(76, 60, 160, .12);
+    --ring: #6d28d9;
+}
 
 /* 2. THIẾT LẬP CHUNG */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -54,11 +56,18 @@ body {
     min-height: 100vh;
     font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
     color: var(--text);
-    background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--bar) 18%, transparent), transparent 48%), radial-gradient(ellipse at 100% 12%, color-mix(in srgb, var(--compare) 12%, transparent), transparent 44%), radial-gradient(ellipse at 75% 100%, color-mix(in srgb, var(--swap) 12%, transparent), transparent 48%), var(--bg);
+    background:
+        radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--bar) 18%, transparent), transparent 48%),
+        radial-gradient(ellipse at 100% 12%, color-mix(in srgb, var(--compare) 12%, transparent), transparent 44%),
+        radial-gradient(ellipse at 75% 100%, color-mix(in srgb, var(--swap) 12%, transparent), transparent 48%),
+        var(--bg);
     background-attachment: fixed;
 }
 
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+p {
     margin: 0;
 }
 
@@ -82,11 +91,13 @@ a {
     text-decoration: none;
 }
 
-    a:hover {
-        text-decoration: underline;
-    }
+a:hover {
+    text-decoration: underline;
+}
 
-button, input, select {
+button,
+input,
+select {
     font: inherit;
     color: inherit;
 }
@@ -95,10 +106,11 @@ button {
     cursor: pointer;
 }
 
-    button:disabled, input:disabled {
-        opacity: .42;
-        cursor: not-allowed;
-    }
+button:disabled,
+input:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+}
 
 :focus-visible {
     outline: 2px solid var(--ring);
@@ -111,7 +123,8 @@ button {
     background: var(--surface);
 }
 
-.header-container, .container {
+.header-container,
+.container {
     width: min(1440px, calc(100% - 48px));
     margin-inline: auto;
 }
@@ -132,9 +145,9 @@ button {
     color: var(--text);
 }
 
-    .brand:hover {
-        text-decoration: none;
-    }
+.brand:hover {
+    text-decoration: none;
+}
 
 .logo {
     width: 58px;
@@ -169,7 +182,8 @@ button {
     padding-block: 28px 40px;
 }
 
-.panel, .stat-card {
+.panel,
+.stat-card {
     min-width: 0;
     border: 1px solid var(--edge);
     border-radius: var(--radius);
@@ -191,7 +205,10 @@ button {
 }
 
 /* 4. NÚT BẤM VÀ CHỌN THUẬT TOÁN */
-.btn, .algorithm-btn, #theme-toggle, .github-link {
+.btn,
+.algorithm-btn,
+#theme-toggle,
+.github-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -205,14 +222,21 @@ button {
     font-size: .88rem;
     font-weight: 650;
     line-height: 1.35;
-    transition: background-color 160ms, border-color 160ms, transform 160ms, box-shadow 160ms;
+    transition:
+        background-color 160ms,
+        border-color 160ms,
+        transform 160ms,
+        box-shadow 160ms;
 }
 
-    .btn:hover:not(:disabled), .algorithm-btn:hover:not(:disabled), #theme-toggle:hover, .github-link:hover {
-        border-color: var(--bar);
-        transform: translateY(-1px);
-        text-decoration: none;
-    }
+.btn:hover:not(:disabled),
+.algorithm-btn:hover:not(:disabled),
+#theme-toggle:hover,
+.github-link:hover {
+    border-color: var(--bar);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
 
 button:active:not(:disabled) {
     transform: translateY(0);
@@ -224,9 +248,9 @@ button:active:not(:disabled) {
     border-color: transparent;
 }
 
-    .btn-primary:hover:not(:disabled) {
-        box-shadow: 0 5px 24px color-mix(in srgb, var(--bar) 28%, transparent);
-    }
+.btn-primary:hover:not(:disabled) {
+    box-shadow: 0 5px 24px color-mix(in srgb, var(--bar) 28%, transparent);
+}
 
 .algorithm-section h2 {
     margin-bottom: 12px;
@@ -243,12 +267,12 @@ button:active:not(:disabled) {
     text-align: center;
 }
 
-    .algorithm-btn.active {
-        border-color: var(--bar);
-        color: var(--bar);
-        background: color-mix(in srgb, var(--bar) 15%, var(--surface));
-        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bar) 20%, transparent);
-    }
+.algorithm-btn.active {
+    border-color: var(--bar);
+    color: var(--bar);
+    background: color-mix(in srgb, var(--bar) 15%, var(--surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bar) 20%, transparent);
+}
 
 /* 5. DỮ LIỆU ĐẦU VÀO */
 .input-section h2 {
@@ -272,7 +296,8 @@ label {
     font-weight: 600;
 }
 
-input:not([type="range"]), select {
+input:not([type="range"]),
+select {
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -282,9 +307,10 @@ input:not([type="range"]), select {
     background: var(--surface-strong);
 }
 
-    input:not([type="range"]):focus, select:focus {
-        border-color: var(--bar);
-    }
+input:not([type="range"]):focus,
+select:focus {
+    border-color: var(--bar);
+}
 
 input::placeholder {
     color: var(--muted);
@@ -343,24 +369,24 @@ select option {
     text-align: center;
 }
 
-    .status[data-state="playing"] {
-        color: var(--compare);
-        border-color: var(--compare);
-    }
+.status[data-state="playing"] {
+    color: var(--compare);
+    border-color: var(--compare);
+}
 
-    .status[data-state="paused"] {
-        color: var(--flag);
-        border-color: var(--flag);
-    }
+.status[data-state="paused"] {
+    color: var(--flag);
+    border-color: var(--flag);
+}
 
-    .status[data-state="done"] {
-        color: var(--sorted);
-        border-color: var(--sorted);
-    }
+.status[data-state="done"] {
+    color: var(--sorted);
+    border-color: var(--sorted);
+}
 
-    .status[data-state="error"] {
-        color: var(--swap);
-    }
+.status[data-state="error"] {
+    color: var(--swap);
+}
 
 .visualization-area {
     /* JS sẽ cập nhật --zero-position và vị trí/kích thước từng cột. */
@@ -380,17 +406,17 @@ select option {
     inset: 18px 12px var(--plot-bottom);
 }
 
-    #bars-container:empty::before {
-        content: "Áp dụng dữ liệu để hiển thị mô phỏng";
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        text-align: center;
-        padding: 16px;
-        color: var(--muted);
-        font-size: .88rem;
-    }
+#bars-container:empty::before {
+    content: "Áp dụng dữ liệu để hiển thị mô phỏng";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 16px;
+    color: var(--muted);
+    font-size: .88rem;
+}
 
 #zero-axis {
     position: absolute;
@@ -398,14 +424,14 @@ select option {
     pointer-events: none;
 }
 
-    #zero-axis::after {
-        content: "";
-        position: absolute;
-        top: var(--zero-position);
-        inset-inline: 0;
-        border-top: 1px dashed var(--muted);
-        opacity: .55;
-    }
+#zero-axis::after {
+    content: "";
+    position: absolute;
+    top: var(--zero-position);
+    inset-inline: 0;
+    border-top: 1px dashed var(--muted);
+    opacity: .55;
+}
 
 #indices-container {
     position: absolute;
@@ -417,6 +443,7 @@ select option {
     color: var(--muted);
     font: .75rem/24px Consolas, monospace;
 }
+
 /* Hợp đồng CSS cho visualizer.js: giữ mỗi .bar là một DOM element;
    JS thay đổi transform, top, height, width và class trạng thái. */
 .bar {
@@ -425,10 +452,15 @@ select option {
     border-radius: 9px;
     background: var(--bar);
     color: var(--on-accent);
-    transition: transform var(--duration) var(--ease), top var(--duration) var(--ease), height var(--duration) var(--ease), width var(--duration) var(--ease), background-color 160ms, opacity 160ms;
+    transition:
+        transform var(--duration) var(--ease),
+        top var(--duration) var(--ease),
+        height var(--duration) var(--ease),
+        width var(--duration) var(--ease),
+        background-color 160ms,
+        opacity 160ms;
     will-change: transform;
 }
-
 
 /* Sử dụng chiều rộng của cột để tính kích thước chữ */
 .bar:not(.hole) {
@@ -441,36 +473,20 @@ select option {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-
     /* Kích thước chữ mặc định */
     font-size: clamp(.65rem, 1.2vw, .9rem);
-
     /* Tự động thu nhỏ theo chiều rộng và độ dài số */
-    font-size: max(
-        8px,
-        min(
-            clamp(.65rem, 1.2vw, .9rem),
-            calc(
-                (100cqi - 4px) /
-                var(--label-length, 1) * 1.4
-            )
-        )
-    );
-
+    font-size: max(8px, min(clamp(.65rem, 1.2vw, .9rem), calc((100cqi - 4px) / var(--label-length, 1) * 1.4)));
     font-weight: 750;
     font-variant-numeric: tabular-nums;
-
     max-width: calc(100% - 4px);
     text-align: center;
     white-space: nowrap;
-
     /* Tránh chữ tràn ra ngoài cột */
     overflow: hidden;
     text-overflow: ellipsis;
-
     pointer-events: none;
 }
-
 
 .bar.hole {
     background: transparent;
@@ -478,33 +494,43 @@ select option {
     color: var(--muted);
 }
 
-.bar.compare, .legend-color.compare {
+.bar.compare,
+.legend-color.compare {
     background: var(--compare);
 }
 
-.bar.swap, .legend-color.swap {
+.bar.swap,
+.legend-color.swap {
     background: var(--swap);
 }
 
-.bar.selected, .bar.pivot, .legend-color.selected {
+.bar.selected,
+.bar.pivot,
+.legend-color.selected {
     background: var(--flag);
 }
 
-.bar.move, .bar.insert, .legend-color.move {
+.bar.move,
+.bar.insert,
+.legend-color.move {
     background: var(--compare);
 }
 
-.bar.move, .legend-color.move {
+.bar.move,
+.legend-color.move {
     outline: 2px dashed var(--flag);
     outline-offset: -2px;
 }
 
-.bar.split, .bar.merge, .bar.heap {
+.bar.split,
+.bar.merge,
+.bar.heap {
     outline: 2px solid var(--flag);
     outline-offset: -2px;
 }
 
-.bar.sorted, .legend-color.sorted {
+.bar.sorted,
+.legend-color.sorted {
     background: var(--sorted);
     outline: none;
 }
@@ -559,17 +585,17 @@ select option {
     gap: 12px;
 }
 
-    .auxiliary-area > div {
-        border: 1px solid var(--edge);
-        border-radius: 14px;
-        padding: 14px;
-        background: var(--code-bg);
-    }
+.auxiliary-area > div {
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    padding: 14px;
+    background: var(--code-bg);
+}
 
-    .auxiliary-area h3 {
-        margin-bottom: 10px;
-        color: var(--muted);
-    }
+.auxiliary-area h3 {
+    margin-bottom: 10px;
+    color: var(--muted);
+}
 
 #key-value {
     display: inline-flex;
@@ -657,11 +683,11 @@ select option {
     tab-size: 4;
 }
 
-    .source-code code {
-        display: block;
-        min-width: max-content;
-        padding-inline: 12px;
-    }
+.source-code code {
+    display: block;
+    min-width: max-content;
+    padding-inline: 12px;
+}
 
 #algorithm-code:empty::before {
     content: "// Mã nguồn sẽ được hiển thị tại đây";
@@ -675,10 +701,10 @@ select option {
     white-space: pre;
 }
 
-    .code-line.active {
-        border-left-color: var(--compare);
-        background: color-mix(in srgb, var(--compare) 14%, transparent);
-    }
+.code-line.active {
+    border-left-color: var(--compare);
+    background: color-mix(in srgb, var(--compare) 14%, transparent);
+}
 
 .line-number {
     display: inline-block;
@@ -694,9 +720,9 @@ select option {
     border-top: 1px solid var(--edge);
 }
 
-    .variables-panel h3 {
-        margin-bottom: 8px;
-    }
+.variables-panel h3 {
+    margin-bottom: 8px;
+}
 
 #variables-container {
     display: flex;
@@ -811,15 +837,15 @@ input[type="range"] {
     background: var(--code-bg);
 }
 
-    .complexity-card span {
-        color: var(--muted);
-        font-size: .8rem;
-    }
+.complexity-card span {
+    color: var(--muted);
+    font-size: .8rem;
+}
 
-    .complexity-card strong {
-        color: var(--compare);
-        font: 700 1.1rem Consolas, monospace;
-    }
+.complexity-card strong {
+    color: var(--compare);
+    font: 700 1.1rem Consolas, monospace;
+}
 
 .algorithm-details {
     display: grid;
@@ -827,21 +853,22 @@ input[type="range"] {
     gap: 18px;
 }
 
-    .algorithm-details > div {
-        min-width: 0;
-        border-top: 1px solid var(--edge);
-        padding-top: 14px;
-    }
+.algorithm-details > div {
+    min-width: 0;
+    border-top: 1px solid var(--edge);
+    padding-top: 14px;
+}
 
-    .algorithm-details ul, .algorithm-details ol {
-        padding-left: 20px;
-        margin: 8px 0 0;
-        color: var(--muted);
-    }
+.algorithm-details ul,
+.algorithm-details ol {
+    padding-left: 20px;
+    margin: 8px 0 0;
+    color: var(--muted);
+}
 
-    .algorithm-details li + li {
-        margin-top: 5px;
-    }
+.algorithm-details li + li {
+    margin-top: 5px;
+}
 
 .footer {
     padding: 22px 16px 30px;
@@ -851,9 +878,9 @@ input[type="range"] {
     font-size: .82rem;
 }
 
-    .footer p + p {
-        margin-top: 5px;
-    }
+.footer p + p {
+    margin-top: 5px;
+}
 
 /* 11. RESPONSIVE — máy tính bảng và điện thoại */
 @media (max-width: 1050px) {
@@ -871,7 +898,8 @@ input[type="range"] {
 }
 
 @media (max-width: 700px) {
-    .header-container, .container {
+    .header-container,
+    .container {
         width: calc(100% - 28px);
     }
 
@@ -885,7 +913,9 @@ input[type="range"] {
         padding-top: 18px;
     }
 
-    .input-options, .statistics, .complexity-grid {
+    .input-options,
+    .statistics,
+    .complexity-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -913,9 +943,9 @@ input[type="range"] {
         justify-content: stretch;
     }
 
-        .input-actions .btn {
-            flex: 1;
-        }
+    .input-actions .btn {
+        flex: 1;
+    }
 
     .stat-card {
         padding: 14px;
@@ -923,7 +953,9 @@ input[type="range"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
@@ -959,7 +991,8 @@ input[type="range"] {
         padding: 14px 16px;
     }
 
-    .algorithm-section h2, .input-section h2 {
+    .algorithm-section h2,
+    .input-section h2 {
         margin-bottom: 8px;
     }
 
@@ -982,19 +1015,21 @@ input[type="range"] {
         gap: 4px;
     }
 
-    input:not([type="range"]), select {
+    input:not([type="range"]),
+    select {
         min-height: 36px;
         padding: 6px 10px;
     }
 
-    .input-actions, .error-message {
+    .input-actions,
+    .error-message {
         grid-column: 1 / -1;
     }
 
-        .input-actions .btn {
-            min-height: 34px;
-            padding-block: 6px;
-        }
+    .input-actions .btn {
+        min-height: 34px;
+        padding-block: 6px;
+    }
 
     .player-panel {
         grid-template-columns: minmax(120px, 1fr) auto minmax(88px, 115px);
@@ -1013,10 +1048,10 @@ input[type="range"] {
         gap: 6px;
     }
 
-        .player-controls .btn {
-            min-height: 36px;
-            padding: 7px 10px;
-        }
+    .player-controls .btn {
+        min-height: 36px;
+        padding: 7px 10px;
+    }
 
     .speed-control {
         min-width: 0;
@@ -1027,7 +1062,8 @@ input[type="range"] {
         gap: 12px;
     }
 
-    .panel-header, .code-panel h2 {
+    .panel-header,
+    .code-panel h2 {
         margin-bottom: 8px;
     }
 
@@ -1066,18 +1102,19 @@ input[type="range"] {
         gap: 2px;
     }
 
-        .stat-card strong {
-            font-size: 1.5rem;
-        }
+    .stat-card strong {
+        font-size: 1.5rem;
+    }
 }
+
 /* Trên màn hình nhỏ, giữ bố cục cuộn tự nhiên để thanh điều khiển không che quá nhiều diện tích. */
 @media (max-width: 700px), (max-height: 520px) {
     .player-panel {
         position: static;
     }
 }
-/* 13. BỔ SUNG HIỂN THỊ CỘT VÀ CÂY HEAP */
 
+/* 13. BỔ SUNG HIỂN THỊ CỘT VÀ CÂY HEAP */
 /* Hiển thị nhãn bên ngoài khi cột quá thấp */
 .bar.small .bar-value {
     top: 0;
@@ -1108,9 +1145,8 @@ input[type="range"] {
 }
 
 /* ==================================================
-   15. CON TRỎ THUẬT TOÁN
+   14. CON TRỎ THUẬT TOÁN
    ================================================== */
-
 /* Vùng chứa các con trỏ */
 .pointer-layer {
     position: absolute;
@@ -1119,7 +1155,6 @@ input[type="range"] {
     left: 12px;
     right: 12px;
     height: auto;
-
     pointer-events: none;
     z-index: 5;
 }
@@ -1148,23 +1183,22 @@ input[type="range"] {
     white-space: nowrap;
     transform: translateX(-50%);
     opacity: 0;
-    box-shadow: 0 0 10px color-mix( in srgb, var(--pointer-color) 35%, transparent );
-    transition: left var(--duration) var(--ease), top var(--duration) var(--ease), opacity 180ms ease;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--pointer-color) 35%, transparent);
+    transition:
+        left var(--duration) var(--ease),
+        top var(--duration) var(--ease),
+        opacity 180ms ease;
 }
 
 /* Mũi tên tam giác hướng lên */
 .array-pointer::before {
     content: "";
-
     position: absolute;
     top: -6px;
     left: 50%;
-
     transform: translateX(-50%);
-
     width: 0;
     height: 0;
-
     border-left: 5px solid transparent;
     border-right: 5px solid transparent;
     border-bottom: 6px solid var(--pointer-color);
@@ -1191,9 +1225,8 @@ input[type="range"] {
 }
 
 /* ==================================================
-   16. KHUNG PHẠM VI XỬ LÝ
+   15. KHUNG PHẠM VI XỬ LÝ
    ================================================== */
-
 /* Vùng chứa khung phạm vi */
 .range-layer {
     position: absolute;
@@ -1211,17 +1244,20 @@ input[type="range"] {
     left: 0;
     width: 0;
     box-sizing: border-box;
-    border: 1.5px dashed color-mix( in srgb, var(--compare) 55%, transparent );
+    border: 1.5px dashed color-mix(in srgb, var(--compare) 55%, transparent);
     border-radius: 12px;
-    background: color-mix( in srgb, var(--compare) 4%, transparent );
+    background: color-mix(in srgb, var(--compare) 4%, transparent);
     opacity: 0;
-    transition: left var(--duration) var(--ease), width var(--duration) var(--ease), opacity 180ms ease;
+    transition:
+        left var(--duration) var(--ease),
+        width var(--duration) var(--ease),
+        opacity 180ms ease;
 }
 
-    /* Hiển thị khung */
-    .active-range.visible {
-        opacity: 1;
-    }
+/* Hiển thị khung */
+.active-range.visible {
+    opacity: 1;
+}
 
 /* Đường phân chia hai nửa của Merge Sort */
 .range-divider {
@@ -1229,7 +1265,7 @@ input[type="range"] {
     top: 5px;
     bottom: 5px;
     left: 50%;
-    border-left: 1px dashed color-mix( in srgb, var(--compare) 35%, transparent );
+    border-left: 1px dashed color-mix(in srgb, var(--compare) 35%, transparent);
     transition: left var(--duration) var(--ease);
 }
 
@@ -1245,10 +1281,10 @@ input[type="range"] {
 #indices-container {
     z-index: 3;
 }
-/* ==================================================
-   17. SAO CHÉP PHẦN TỬ TRONG MERGE SORT
-   ================================================== */
 
+/* ==================================================
+   16. SAO CHÉP PHẦN TỬ TRONG MERGE SORT
+   ================================================== */
 /* Phần tử đích trong mảng chính */
 .bar.copy {
     background: var(--flag);
@@ -1263,10 +1299,10 @@ input[type="range"] {
     outline: 2px solid var(--flag);
     outline-offset: 3px;
 }
-/* ==================================================
-   18. ANIMATION SAO CHÉP TỪ BUFFER
-   ================================================== */
 
+/* ==================================================
+   17. ANIMATION SAO CHÉP TỪ BUFFER
+   ================================================== */
 /* Làm hệ tọa độ cho phần tử đang di chuyển */
 .visualization-panel {
     position: relative;
@@ -1284,7 +1320,7 @@ input[type="range"] {
     border-radius: 10px;
     font-size: 1rem;
     font-weight: 700;
-    box-shadow: 0 0 16px color-mix( in srgb, var(--flag) 45%, transparent );
+    box-shadow: 0 0 16px color-mix(in srgb, var(--flag) 45%, transparent);
     box-sizing: border-box;
     pointer-events: none;
     z-index: 15;
@@ -1293,48 +1329,34 @@ input[type="range"] {
 }
 
 /* ==================================================
-   19. ANIMATION ĐƯA PHẦN TỬ VÀO BUFFER
+   18. ANIMATION ĐƯA PHẦN TỬ VÀO BUFFER
    ================================================== */
-
 /* Bản sao di chuyển từ mảng chính xuống buffer */
 .copy-ghost.move-ghost {
     background: var(--compare);
-
     border-color: var(--compare);
-
     color: var(--on-accent);
-
-    box-shadow: 0 0 16px
-        color-mix(
-            in srgb,
-            var(--compare) 45%,
-            transparent
-        );
+    box-shadow: 0 0 16px color-mix(in srgb, var(--compare) 45%, transparent);
 }
 
 /* Ô trống chờ phần tử được đưa vào buffer */
 .buffer-item.move-placeholder {
     background: transparent;
-
     border: 2px dashed var(--compare);
-
     color: transparent;
-
     box-sizing: border-box;
-
     box-shadow: none;
 }
 
 /* ==================================================
-   20. XỬ LÝ CON TRỎ TRÙNG VỊ TRÍ
+   19. XỬ LÝ CON TRỎ TRÙNG VỊ TRÍ
    ================================================== */
-
 /* Dành thêm không gian phía trên nếu có con trỏ trùng */
 .visualization-area.has-pointers {
     --pointer-top-extra: 0px;
     --pointer-plot-top: calc(18px + var(--pointer-top-extra));
     --plot-bottom: 72px;
-    min-height: calc( var(--plot-height) + var(--plot-bottom) + var(--pointer-top-extra) + 24px );
+    min-height: calc(var(--plot-height) + var(--plot-bottom) + var(--pointer-top-extra) + 24px);
 }
 
 /* Đồng bộ vị trí các thành phần trong biểu đồ */
@@ -1390,32 +1412,32 @@ input[type="range"] {
 .array-pointer[data-pointer="right"] {
     --pointer-color: var(--swap);
 }
-/* ==================================================
-   21. CON TRỎ BUBBLE SORT
-   ================================================== */
 
+/* ==================================================
+   20. CON TRỎ BUBBLE SORT
+   ================================================== */
 /* Con trỏ phần tử liền kề */
 .array-pointer[data-pointer="j+1"] {
     --pointer-color: var(--compare);
 }
-/* ==================================================
-   22. CON TRỎ INSERTION SORT
-   ================================================== */
 
+/* ==================================================
+   21. CON TRỎ INSERTION SORT
+   ================================================== */
 /* Con trỏ vị trí ô trống */
 .array-pointer[data-pointer="holeIndex"] {
     --pointer-color: var(--flag);
 }
-/* ==================================================
-   23. ANIMATION KEY CỦA INSERTION SORT
-   ================================================== */
 
+/* ==================================================
+   22. ANIMATION KEY CỦA INSERTION SORT
+   ================================================== */
 /* Phần tử key đang di chuyển */
 .copy-ghost.key-ghost {
     background: var(--flag);
     color: var(--on-accent);
     border-color: var(--flag);
-    box-shadow: 0 0 16px color-mix( in srgb, var(--flag) 45%, transparent );
+    box-shadow: 0 0 16px color-mix(in srgb, var(--flag) 45%, transparent);
 }
 
 /* Ô giữ tạm trong lúc key đang di chuyển */
@@ -1428,9 +1450,8 @@ input[type="range"] {
 }
 
 /* ==================================================
-   24. ANIMATION CÂY HEAP SORT
+   23. ANIMATION CÂY HEAP SORT
    ================================================== */
-
 /* Chuyển động của nút trên cây */
 .heap-node {
     transition: transform var(--heap-duration, 520ms) var(--ease);
@@ -1440,7 +1461,10 @@ input[type="range"] {
 
 /* Chuyển đổi màu sắc của đường nối */
 .heap-edge {
-    transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
+    transition:
+        stroke 180ms ease,
+        stroke-width 180ms ease,
+        opacity 180ms ease;
 }
 
 /* Đường nối không còn thuộc Heap */
@@ -1457,6 +1481,7 @@ input[type="range"] {
     font-style: italic;
     pointer-events: none;
 }
+
 /* Nút được chọn trong Heap Sort */
 .heap-node.selected circle,
 .heap-node.select circle {
@@ -1464,15 +1489,14 @@ input[type="range"] {
 }
 
 /* ==================================================
-   25. HIỆU ỨNG NÂNG CAO HEAP SORT
+   24. HIỆU ỨNG NÂNG CAO HEAP SORT
    ================================================== */
-
 /* Đường nối đang so sánh */
 .heap-edge.compare {
     stroke: var(--compare);
     stroke-width: 2.8px;
     opacity: 1;
-    filter: drop-shadow( 0 0 5px var(--compare) );
+    filter: drop-shadow(0 0 5px var(--compare));
 }
 
 /* Đường nối đến nút được chọn */
@@ -1480,7 +1504,7 @@ input[type="range"] {
     stroke: var(--flag);
     stroke-width: 3;
     opacity: 1;
-    filter: drop-shadow( 0 0 5px var(--flag) );
+    filter: drop-shadow(0 0 5px var(--flag));
 }
 
 /* Đường nối đang hoán đổi */
@@ -1488,9 +1512,8 @@ input[type="range"] {
     stroke: var(--swap);
     stroke-width: 3.2px;
     opacity: 1;
-    filter: drop-shadow( 0 0 6px var(--swap) );
+    filter: drop-shadow(0 0 6px var(--swap));
 }
-
 
 /* Chuyển động trên đường nối */
 .heap-edge.compare,
@@ -1501,7 +1524,6 @@ input[type="range"] {
 }
 
 @keyframes heap-edge-flow {
-
     from {
         stroke-dashoffset: 13;
     }
@@ -1511,29 +1533,24 @@ input[type="range"] {
     }
 }
 
-
 /* Nhóm hình ảnh bên trong nút */
 .heap-node-body {
     transform-box: fill-box;
     transform-origin: center;
 }
 
+/* Nút di chuyển lên trên */
+.heap-node-body.rise {
+    animation: heap-node-rise var(--heap-duration, 520ms) var(--ease);
+}
 
-    /* Nút di chuyển lên trên */
-    .heap-node-body.rise {
-        animation: heap-node-rise var(--heap-duration, 520ms) var(--ease);
-    }
-
-
-    /* Nút di chuyển xuống dưới */
-    .heap-node-body.sink {
-        animation: heap-node-sink var(--heap-duration, 520ms) var(--ease);
-    }
-
+/* Nút di chuyển xuống dưới */
+.heap-node-body.sink {
+    animation: heap-node-sink var(--heap-duration, 520ms) var(--ease);
+}
 
 /* Hiệu ứng phóng to nhẹ */
 @keyframes heap-node-rise {
-
     0%, 100% {
         transform: scale(1);
     }
@@ -1544,10 +1561,8 @@ input[type="range"] {
     }
 }
 
-
 /* Hiệu ứng thu nhỏ nhẹ */
 @keyframes heap-node-sink {
-
     0%, 100% {
         transform: scale(1);
     }
@@ -1558,10 +1573,8 @@ input[type="range"] {
     }
 }
 
-
 /* Ưu tiên thiết lập giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
-
     .heap-edge,
     .heap-node-body {
         animation: none !important;
@@ -1569,12 +1582,9 @@ input[type="range"] {
 }
 
 /* ==================================================
-   27. HIỆU ỨNG NEON GLOW CHO 6 THUẬT TOÁN
+   25. HIỆU ỨNG NEON GLOW CHO 6 THUẬT TOÁN
    ================================================== */
-
-
 /* ---------- MÀU PHÁT SÁNG ---------- */
-
 /* Trạng thái mặc định: màu tím */
 .bar,
 .heap-node {
@@ -1582,7 +1592,6 @@ input[type="range"] {
     --glow-strength: 35%;
     --glow-radius: 9px;
 }
-
 
 /* So sánh: màu cyan */
 .bar.compare,
@@ -1592,7 +1601,6 @@ input[type="range"] {
     --glow-radius: 13px;
 }
 
-
 /* Hoán đổi: màu hồng */
 .bar.swap,
 .heap-node.swap {
@@ -1600,7 +1608,6 @@ input[type="range"] {
     --glow-strength: 65%;
     --glow-radius: 14px;
 }
-
 
 /* Phần tử được chọn hoặc pivot */
 .bar.select,
@@ -1613,7 +1620,6 @@ input[type="range"] {
     --glow-radius: 14px;
 }
 
-
 /* Dịch chuyển và chèn phần tử */
 .bar.move,
 .bar.insert {
@@ -1622,14 +1628,12 @@ input[type="range"] {
     --glow-radius: 13px;
 }
 
-
 /* Sao chép từ buffer về mảng chính */
 .bar.copy {
     --glow-color: var(--flag);
     --glow-strength: 60%;
     --glow-radius: 13px;
 }
-
 
 /* Chia đoạn, trộn đoạn và xây dựng Heap */
 .bar.split,
@@ -1641,7 +1645,6 @@ input[type="range"] {
     --glow-radius: 10px;
 }
 
-
 /* Phần tử đã sắp xếp */
 .bar.sorted,
 .heap-node.sorted {
@@ -1650,50 +1653,27 @@ input[type="range"] {
     --glow-radius: 10px;
 }
 
-
 /* ---------- PHÁT SÁNG CÁC CỘT ---------- */
-
 .bar:not(.hole) {
-
     box-shadow:
-
-        0 0 var(--glow-radius)
-        color-mix(
-            in srgb,
-            var(--glow-color)
-            var(--glow-strength),
-            transparent
-        ),
-
-        0 0 3px
-        color-mix(
-            in srgb,
-            var(--glow-color) 30%,
-            transparent
-        );
+        0 0 var(--glow-radius) color-mix(in srgb, var(--glow-color) var(--glow-strength), transparent),
+        0 0 3px color-mix(in srgb, var(--glow-color) 30%, transparent);
 }
-
 
 /* Không phát sáng ô trống */
 .bar.hole {
     box-shadow: none;
 }
 
-
 /* Giảm phát sáng phần tử ngoài phạm vi */
 .bar.outside-range {
     box-shadow: none;
 }
 
-
 /* ---------- PHÁT SÁNG CÂY HEAP ---------- */
-
 .heap-node circle {
-
     filter: drop-shadow(
-
         0 0 var(--glow-radius)
-
         color-mix(
             in srgb,
             var(--glow-color)
@@ -1701,64 +1681,32 @@ input[type="range"] {
             transparent
         )
     );
-
     /* Cập nhật màu ngay theo trạng thái thuật toán */
     transition: none;
 }
 
-
 /* ---------- PHÁT SÁNG KEY ---------- */
-
 #key-value {
-
-    box-shadow:
-
-        0 0 12px
-        color-mix(
-            in srgb,
-            var(--flag) 55%,
-            transparent
-        );
+    box-shadow: 0 0 12px color-mix(in srgb, var(--flag) 55%, transparent);
 }
-
 
 /* ---------- PHÁT SÁNG BUFFER ---------- */
-
 .buffer-item {
-
-    box-shadow:
-
-        0 0 10px
-        color-mix(
-            in srgb,
-            var(--compare) 45%,
-            transparent
-        );
+    box-shadow: 0 0 10px color-mix(in srgb, var(--compare) 45%, transparent);
 }
-
 
 /* Phần tử đang được sao chép */
 .buffer-item.copy-source {
-
-    box-shadow:
-
-        0 0 13px
-        color-mix(
-            in srgb,
-            var(--flag) 60%,
-            transparent
-        );
+    box-shadow: 0 0 13px color-mix(in srgb, var(--flag) 60%, transparent);
 }
-
 
 /* Không phát sáng các ô giữ chỗ */
 #key-value.key-flight-placeholder,
 .buffer-item.move-placeholder {
-
     box-shadow: none;
 }
-/* Giảm ánh sáng neon trong Light Mode */
 
+/* Giảm ánh sáng neon trong Light Mode */
 [data-theme="light"] .bar,
 [data-theme="light"] .heap-node {
     --glow-strength: 25%;

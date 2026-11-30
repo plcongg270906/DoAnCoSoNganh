@@ -1,0 +1,29 @@
+
+# ==================== VISUAL STUDIO ====================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ==================== BUILD OUTPUTS ====================
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# ==================== TEST RESULTS ====================
+TestResults/
+*.trx
+
+# ==================== LOGS ====================
+*.log
+
+# ==================== SYSTEM FILES ====================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==================== IDE ====================
+.vscode/
+.idea/

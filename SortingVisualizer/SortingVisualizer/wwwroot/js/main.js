@@ -35,8 +35,14 @@ let selectedAlgorithm = "selection";
 // Lưu toàn bộ kết quả trả về từ Backend
 let sortResult = null;
 
+// Lưu thống kê tích lũy của từng bước mô phỏng
+let cumulativeStats = [];
+
 // Phân biệt các yêu cầu API
 let requestVersion = 0;
+
+// Quản lý yêu cầu API đang thực hiện
+let abortController = null;
 
 // Khởi tạo bộ hiển thị mô phỏng
 const visualizer = new Visualizer();
@@ -353,12 +359,75 @@ function hideError() {
 }
 
 
+// ==================== THỐNG KÊ TÍCH LŨY ====================
+
+function buildCumulativeStats(steps) {
+
+    // Thống kê tại trạng thái ban đầu
+    const stats = [
+        {
+            comparisons: 0,
+            swaps: 0,
+            moves: 0
+        }
+    ];
+
+    // Duyệt toàn bộ các bước mô phỏng
+    for (const step of steps) {
+
+        // Lấy thống kê của bước trước
+        const previous = stats[stats.length - 1];
+
+        // Tạo thống kê cho bước hiện tại
+        const current = {
+            comparisons: previous.comparisons,
+            swaps: previous.swaps,
+            moves: previous.moves
+        };
+
+        // Cập nhật theo loại thao tác
+        switch (step.type) {
+
+            case "compare":
+                current.comparisons++;
+                break;
+
+            case "swap":
+                current.swaps++;
+                break;
+
+            case "move":
+            case "insert":
+            case "copy":
+                current.moves++;
+                break;
+        }
+
+        // Lưu thống kê của bước hiện tại
+        stats.push(current);
+    }
+
+    return stats;
+}
+
+
 // ==================== XÓA TRẠNG THÁI DỮ LIỆU CŨ ====================
 
 function invalidateSortResult() {
 
+    // Hủy yêu cầu API đang thực hiện nếu có
+    if (abortController) {
+
+        abortController.abort();
+
+        abortController = null;
+    }
+
     // Không sử dụng kết quả cũ nữa
     sortResult = null;
+
+    // Xóa thống kê tích lũy cũ
+    cumulativeStats = [];
 
     // Bỏ qua các phản hồi API cũ nếu có
     requestVersion++;
@@ -501,11 +570,15 @@ $("sort-form").addEventListener("submit", async event => {
             "Đang gửi dữ liệu đến Backend C#...";
 
 
+        // Tạo bộ điều khiển cho yêu cầu mới
+        abortController = new AbortController();
+
         // Gọi API sắp xếp
         const result = await sortArray(
             selectedAlgorithm,
             values,
-            order
+            order,
+            abortController.signal
         );
 
 
@@ -517,6 +590,11 @@ $("sort-form").addEventListener("submit", async event => {
 
         // Lưu kết quả trả về từ Backend
         sortResult = result;
+
+        // Tính trước thống kê của từng bước
+        cumulativeStats = buildCumulativeStats(
+            sortResult.steps
+        );
 
         // Chuẩn bị các frame và tạo các cột
         visualizer.load(sortResult);
@@ -538,11 +616,15 @@ $("sort-form").addEventListener("submit", async event => {
     } catch (error) {
 
         // Bỏ qua lỗi từ yêu cầu cũ
-        if (currentVersion !== requestVersion) {
+        // hoặc yêu cầu đã bị chủ động hủy
+        if (currentVersion !== requestVersion || error.name === "AbortError") {
             return;
         }
 
         sortResult = null;
+
+        // Xóa thống kê tích lũy
+        cumulativeStats = [];
 
         showError(error.message);
 
@@ -559,6 +641,9 @@ $("sort-form").addEventListener("submit", async event => {
 
         // Chỉ cập nhật nút của yêu cầu hiện tại
         if (currentVersion === requestVersion) {
+
+            // Giải phóng bộ điều khiển yêu cầu
+            abortController = null;
 
             $("apply-btn").disabled = false;
         }
@@ -802,34 +887,21 @@ function showPreview(index, animate = true, state = "ready") {
 
     // ==================== THỐNG KÊ ====================
 
-    // Lấy các bước đã thực hiện
-    const processed = sortResult.steps.slice(
-        0,
-        previewIndex
-    );
-
+    // Lấy thống kê đã được tính trước
+    const stats = cumulativeStats[previewIndex];
 
     // Số lần so sánh
     $("comparison-count").textContent =
-        processed.filter(
-            step => step.type === "compare"
-        ).length;
-
+        stats.comparisons;
 
     // Số lần hoán đổi
     $("swap-count").textContent =
-        processed.filter(
-            step => step.type === "swap"
-        ).length;
+        stats.swaps;
 
-
-    // Số thao tác dịch chuyển, chèn và sao chép
+    // Số lần dịch chuyển
     $("move-count").textContent =
-        processed.filter(
-            step => step.type === "move" ||
-                step.type === "insert" ||
-                step.type === "copy"
-        ).length;
+        stats.moves;
+
 
 
     // ==================== THANH TIẾN TRÌNH ====================
@@ -1005,9 +1077,6 @@ $("speed-select").addEventListener("change", () => {
     // Thay đổi tốc độ chuyển bước
     player.setSpeed(speed);
 });
-
-
-// ==================== KHỞI CHẠY ====================
 
 
 // ==================== KHỞI CHẠY ====================

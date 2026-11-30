@@ -6,7 +6,7 @@ const API_URL = "/api/sort";
 
 // ==================== GỬI YÊU CẦU SẮP XẾP ====================
 
-export async function sortArray(algorithm, values, order) {
+export async function sortArray(algorithm, values, order, signal) {
 
     // Tạo đối tượng dữ liệu gửi đến Backend
     const request = {
@@ -28,10 +28,17 @@ export async function sortArray(algorithm, values, order) {
                 "Content-Type": "application/json"
             },
 
-            body: JSON.stringify(request)
+            body: JSON.stringify(request),
+
+            signal: signal
         });
 
-    } catch {
+    } catch (error) {
+
+        // Giữ nguyên lỗi khi yêu cầu bị hủy
+        if (error.name === "AbortError") {
+            throw error;
+        }
 
         throw new Error(
             "Không thể kết nối với máy chủ. Vui lòng kiểm tra Backend."
@@ -46,7 +53,12 @@ export async function sortArray(algorithm, values, order) {
 
         data = await response.json();
 
-    } catch {
+    } catch (error) {
+
+        // Yêu cầu có thể bị hủy khi đang đọc phản hồi
+        if (error.name === "AbortError") {
+            throw error;
+        }
 
         throw new Error(
             `Máy chủ trả về dữ liệu không hợp lệ (HTTP ${response.status}).`
