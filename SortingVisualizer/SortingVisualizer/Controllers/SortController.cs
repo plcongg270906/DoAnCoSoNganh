@@ -92,7 +92,9 @@ namespace SortingVisualizer.Controllers
                     step => step.Type == "swap"),
 
                 Moves = steps.Count(
-                    step => step.Type == "move")
+                    step => step.Type == "move" ||
+                        step.Type == "insert" ||
+                        step.Type == "copy")
             };
 
             // Tạo dữ liệu phản hồi

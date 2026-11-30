@@ -29,7 +29,8 @@
         // Số lần hoán đổi
         public int Swaps { get; set; }
 
-        // Số bước dịch chuyển phần tử (Type = "move")
+        // Số thao tác dịch chuyển, chèn và sao chép phần tử
+        // Bao gồm các bước move, insert và copy
         public int Moves { get; set; }
     }
 }

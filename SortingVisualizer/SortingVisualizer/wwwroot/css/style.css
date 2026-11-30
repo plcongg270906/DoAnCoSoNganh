@@ -345,10 +345,17 @@ select option {
 
     .status[data-state="playing"] {
         color: var(--compare);
+        border-color: var(--compare);
+    }
+
+    .status[data-state="paused"] {
+        color: var(--flag);
+        border-color: var(--flag);
     }
 
     .status[data-state="done"] {
         color: var(--sorted);
+        border-color: var(--sorted);
     }
 
     .status[data-state="error"] {
@@ -422,16 +429,48 @@ select option {
     will-change: transform;
 }
 
+
+/* Sử dụng chiều rộng của cột để tính kích thước chữ */
+.bar:not(.hole) {
+    container-type: inline-size;
+}
+
+/* Nhãn giá trị trên cột */
 .bar-value {
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+
+    /* Kích thước chữ mặc định */
     font-size: clamp(.65rem, 1.2vw, .9rem);
+
+    /* Tự động thu nhỏ theo chiều rộng và độ dài số */
+    font-size: max(
+        8px,
+        min(
+            clamp(.65rem, 1.2vw, .9rem),
+            calc(
+                (100cqi - 4px) /
+                var(--label-length, 1) * 1.4
+            )
+        )
+    );
+
     font-weight: 750;
+    font-variant-numeric: tabular-nums;
+
+    max-width: calc(100% - 4px);
+    text-align: center;
     white-space: nowrap;
+
+    /* Tránh chữ tràn ra ngoài cột */
+    overflow: hidden;
+    text-overflow: ellipsis;
+
     pointer-events: none;
 }
+
 
 .bar.hole {
     background: transparent;
@@ -579,7 +618,6 @@ select option {
 
 .heap-node circle {
     fill: var(--bar);
-    transition: fill 160ms;
 }
 
 .heap-node text {
@@ -1068,44 +1106,19 @@ input[type="range"] {
 #bars-container {
     font-variant-numeric: tabular-nums;
 }
-/* 14. TRẠNG THÁI BỘ ĐIỀU KHIỂN MÔ PHỎNG */
-
-.status[data-state="paused"] {
-    color: var(--flag);
-    border-color: var(--flag);
-}
-
-.status[data-state="playing"] {
-    color: var(--compare);
-    border-color: var(--compare);
-}
-
-.status[data-state="done"] {
-    color: var(--sorted);
-    border-color: var(--sorted);
-}
 
 /* ==================================================
    15. CON TRỎ THUẬT TOÁN
    ================================================== */
 
-/* Dành thêm không gian bên dưới biểu đồ */
-.visualization-area.has-pointers {
-    --plot-bottom: 72px;
-}
-
-/* Đưa hàng chỉ số lên phía trên con trỏ */
-.visualization-area.has-pointers #indices-container {
-    bottom: 39px;
-}
-
 /* Vùng chứa các con trỏ */
 .pointer-layer {
     position: absolute;
+    top: 0;
+    bottom: 0;
     left: 12px;
     right: 12px;
-    bottom: 5px;
-    height: 28px;
+    height: auto;
 
     pointer-events: none;
     z-index: 5;
@@ -1114,44 +1127,29 @@ input[type="range"] {
 /* Thiết kế chung cho con trỏ */
 .array-pointer {
     --pointer-color: var(--flag);
-
     position: absolute;
     top: 9px;
     left: 0;
-
+    box-sizing: border-box;
     min-width: 24px;
+    max-width: calc(var(--pointer-slot-width, 100%) - 4px);
     height: 20px;
     padding: 0 8px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 999px;
-
     background: var(--pointer-color);
     color: var(--on-accent);
-
     font-size: 0.8rem;
     font-weight: 700;
     font-style: italic;
-
+    line-height: 1.2;
     white-space: nowrap;
-
     transform: translateX(-50%);
-
     opacity: 0;
-
-    box-shadow: 0 0 10px
-        color-mix(
-            in srgb,
-            var(--pointer-color) 35%,
-            transparent
-        );
-
-    transition:
-        left var(--duration) var(--ease),
-        opacity 180ms ease;
+    box-shadow: 0 0 10px color-mix( in srgb, var(--pointer-color) 35%, transparent );
+    transition: left var(--duration) var(--ease), top var(--duration) var(--ease), opacity 180ms ease;
 }
 
 /* Mũi tên tam giác hướng lên */
@@ -1256,7 +1254,6 @@ input[type="range"] {
     background: var(--flag);
     outline: 2px solid var(--flag);
     outline-offset: 2px;
-    box-shadow: 0 0 12px color-mix( in srgb, var(--flag) 30%, transparent );
 }
 
 /* Phần tử nguồn trong buffer */
@@ -1265,7 +1262,6 @@ input[type="range"] {
     color: var(--on-accent);
     outline: 2px solid var(--flag);
     outline-offset: 3px;
-    box-shadow: 0 0 12px color-mix( in srgb, var(--flag) 30%, transparent );
 }
 /* ==================================================
    18. ANIMATION SAO CHÉP TỪ BUFFER
@@ -1341,36 +1337,26 @@ input[type="range"] {
     min-height: calc( var(--plot-height) + var(--plot-bottom) + var(--pointer-top-extra) + 24px );
 }
 
-    /* Đồng bộ vị trí các thành phần trong biểu đồ */
-    .visualization-area.has-pointers #bars-container,
-    .visualization-area.has-pointers #zero-axis,
-    .visualization-area.has-pointers .range-layer {
-        top: var(--pointer-plot-top);
-    }
-
-    /* Giữ nguyên vị trí hàng chỉ số */
-    .visualization-area.has-pointers #indices-container {
-        bottom: 39px;
-    }
-
-/* Vùng con trỏ bao phủ toàn bộ biểu đồ */
-.pointer-layer {
-    top: 0;
-    bottom: 0;
-    height: auto;
+/* Đồng bộ vị trí các thành phần trong biểu đồ */
+.visualization-area.has-pointers #bars-container,
+.visualization-area.has-pointers #zero-axis,
+.visualization-area.has-pointers .range-layer {
+    top: var(--pointer-plot-top);
 }
 
-/* Bổ sung chuyển động theo chiều dọc */
-.array-pointer {
-    box-sizing: border-box;
-    min-width: 0;
-    max-width: calc( var(--pointer-slot-width, 100%) - 4px );
-    transition: left var(--duration) var(--ease), top var(--duration) var(--ease), opacity 180ms ease;
+/* Giữ nguyên vị trí hàng chỉ số */
+.visualization-area.has-pointers #indices-container {
+    bottom: 39px;
 }
 
 /* Giới hạn độ dài nhãn */
 .pointer-label {
+    display: block;
     min-width: 0;
+    color: var(--on-accent);
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.2;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1457,16 +1443,11 @@ input[type="range"] {
     transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
 }
 
-    /* Đường nối không còn thuộc Heap */
-    .heap-edge.inactive {
-        stroke: var(--muted);
-        stroke-dasharray: 5 6;
-        opacity: 0.25;
-    }
-
-/* Nút đã hoàn thành */
-.heap-node.sorted circle {
-    fill: var(--sorted);
+/* Đường nối không còn thuộc Heap */
+.heap-edge.inactive {
+    stroke: var(--muted);
+    stroke-dasharray: 5 6;
+    opacity: 0.25;
 }
 
 /* Nhãn con trỏ trên cây */
@@ -1480,7 +1461,6 @@ input[type="range"] {
 .heap-node.selected circle,
 .heap-node.select circle {
     fill: var(--flag);
-    filter: drop-shadow( 0 0 6px var(--flag) );
 }
 
 /* ==================================================
@@ -1722,11 +1702,8 @@ input[type="range"] {
         )
     );
 
-    transition:
-
-        fill 160ms ease,
-
-        filter 180ms ease;
+    /* Cập nhật màu ngay theo trạng thái thuật toán */
+    transition: none;
 }
 
 

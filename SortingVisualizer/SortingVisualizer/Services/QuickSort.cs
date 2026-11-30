@@ -166,6 +166,21 @@ namespace SortingVisualizer.Services
                     {
                         i++;
 
+                        // Ghi nhận bước cập nhật con trỏ i
+                        Record(
+                            "select",
+                            new[] { j },
+                            $"Phần tử {arr[j]} thỏa mãn điều kiện. " +
+                            $"Tăng i từ {i - 1} lên {i}",
+                            right,
+                            range,
+                            new Dictionary<string, int>
+                            {
+                                ["i"] = i,
+                                ["j"] = j,
+                                ["pivotIndex"] = right
+                            });
+
                         // Chỉ hoán đổi khi hai vị trí khác nhau
                         if (i != j)
                         {

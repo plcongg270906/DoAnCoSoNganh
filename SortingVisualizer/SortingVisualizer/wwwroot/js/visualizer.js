@@ -728,9 +728,17 @@ export class Visualizer {
 
 
             // Cập nhật nhãn giá trị
-            bar.querySelector(".bar-value").textContent =
-                String(value);
+            const label = bar.querySelector(".bar-value");
 
+            const valueText = String(value);
+
+            label.textContent = valueText;
+
+            // Lưu độ dài của giá trị để CSS điều chỉnh cỡ chữ
+            label.style.setProperty(
+                "--label-length",
+                String(valueText.length)
+            );
 
             // Cập nhật vị trí và chiều cao cột
             this.positionBar(
@@ -1643,14 +1651,12 @@ export class Visualizer {
         // trạng thái gốc do Backend trả về
         const pointers = { ...(step.pointers ?? {}) };
 
-        // Selection Sort: khi hoán đổi,
-        // con trỏ sel đi theo phần tử được chọn
+        // Selection Sort: ẩn con trỏ sel khi hoán đổi
+        // để tránh sai lệch với trạng thái biến C#
         if (this.algorithm === "selection" &&
-            step.type === "swap" &&
-            Number.isInteger(pointers.i) &&
-            Number.isInteger(pointers.selectedIndex)) {
+            step.type === "swap") {
 
-            pointers.selectedIndex = pointers.i;
+            delete pointers.selectedIndex;
         }
 
         // Quick Sort: ẩn con trỏ i khi chưa có
@@ -2091,6 +2097,13 @@ export class Visualizer {
 
         const step = this.frames[frameIndex].step;
 
+        // Tôn trọng thiết lập giảm chuyển động của người dùng
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+
+            animate = false;
+        }
 
         // Không khởi động lại animation khi
         // người dùng tạm dừng hoặc tiếp tục
@@ -3114,7 +3127,7 @@ export class Visualizer {
 
 
         // Hàm tạo animation cho một phần tử
-        const playWave = (element, index) => {
+        const playWave = (element, index, allowScale = false) => {
 
             if (!element ||
                 typeof element.animate !== "function") {
@@ -3137,7 +3150,7 @@ export class Visualizer {
                     {
                         translate: "0px -8px",
 
-                        scale: "1.05",
+                        scale: allowScale ? "1.05" : "1",
 
                         filter:
                             "brightness(1.3) " +
@@ -3228,7 +3241,7 @@ export class Visualizer {
                     ".heap-node-body"
                 );
 
-                playWave(body, index);
+                playWave(body, index, true);
             });
         }
     }

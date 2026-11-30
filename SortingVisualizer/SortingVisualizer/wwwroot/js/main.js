@@ -1,8 +1,10 @@
-﻿// Hiển thị thông tin thuật toán
-// và chuyển giao diện sáng/tối.
+﻿// ==================== ĐIỀU PHỐI HỆ THỐNG ====================
 
-// Sau này main.js sẽ được mở rộng
-// để kết nối API và bộ phát animation.
+// Quản lý giao diện và thông tin thuật toán.
+// Xử lý dữ liệu đầu vào và kết nối Backend API.
+// Điều phối Visualizer và Player.
+// Cập nhật tiến trình, thống kê và trạng thái thuật toán.
+// Quản lý giao diện sáng/tối và lưu tùy chọn người dùng.
 
 import {
     algorithms,
@@ -71,8 +73,9 @@ function renderList(id, items) {
 
 // ==================== HIỂN THỊ MÃ NGUỒN ====================
 
-// Hiển thị các dòng C# cùng số thứ tự,
-// để sau này có thể tô sáng từng dòng.
+// Hiển thị mã nguồn C# cùng số thứ tự dòng.
+// Gắn chỉ số cho từng dòng để hỗ trợ
+// tô sáng mã nguồn theo bước mô phỏng.
 function renderCode(code) {
 
     const container = $("algorithm-code");
@@ -130,10 +133,17 @@ function selectAlgorithm(key) {
     invalidateSortResult();
 
     // Lưu thuật toán được chọn
-    localStorage.setItem(
-        "sorting-visualizer-algorithm",
-        selectedAlgorithm
-    );
+    try {
+
+        localStorage.setItem(
+            "sorting-visualizer-algorithm",
+            selectedAlgorithm
+        );
+
+    } catch {
+        // Vẫn cho phép chọn thuật toán
+        // nếu trình duyệt không cho phép lưu.
+    }
 
     // Lấy thông tin thuật toán
     const info = algorithms[selectedAlgorithm];
@@ -525,9 +535,6 @@ $("sort-form").addEventListener("submit", async event => {
         // Nạp tổng số bước cho bộ điều khiển
         player.load(sortResult.steps.length);
 
-        // Kiểm tra dữ liệu trong Console
-        console.log("Kết quả từ Backend:", sortResult);
-
     } catch (error) {
 
         // Bỏ qua lỗi từ yêu cầu cũ
@@ -816,10 +823,12 @@ function showPreview(index, animate = true, state = "ready") {
         ).length;
 
 
-    // Số lần dịch chuyển
+    // Số thao tác dịch chuyển, chèn và sao chép
     $("move-count").textContent =
         processed.filter(
-            step => step.type === "move"
+            step => step.type === "move" ||
+                step.type === "insert" ||
+                step.type === "copy"
         ).length;
 
 
@@ -1000,10 +1009,22 @@ $("speed-select").addEventListener("change", () => {
 
 // ==================== KHỞI CHẠY ====================
 
+
+// ==================== KHỞI CHẠY ====================
+
 // Lấy thuật toán đã được lưu trước đó
-const savedAlgorithm = localStorage.getItem(
-    "sorting-visualizer-algorithm"
-);
+let savedAlgorithm = null;
+
+try {
+
+    savedAlgorithm = localStorage.getItem(
+        "sorting-visualizer-algorithm"
+    );
+
+} catch {
+
+    // Trình duyệt có thể chặn localStorage.
+}
 
 // Khôi phục thuật toán nếu hợp lệ
 if (savedAlgorithm &&
