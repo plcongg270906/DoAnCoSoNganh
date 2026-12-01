@@ -1,353 +1,344 @@
 <div align="center">
-  <h1>📊 SORTING ALGORITHM VISUALIZER</h1>
-  <h3>MÔ PHỎNG HOẠT ĐỘNG CỦA MỘT SỐ GIẢI THUẬT SẮP XẾP TRÊN MÀN HÌNH ĐỒ HỌA</h3>
-  <p><strong>Đồ án cơ sở ngành · Khoa Công nghệ Thông tin · Trường Đại học Nha Trang</strong></p>
+  <h1>Sorting Algorithm Visualizer</h1>
+  <p><strong>Mô phỏng hoạt động của một số giải thuật sắp xếp trên màn hình đồ họa</strong></p>
+  <p>Đồ án cơ sở ngành · Khoa Công nghệ Thông tin · Trường Đại học Nha Trang</p>
   <p>
-    <img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white" alt="C#" />
-    <img src="https://img.shields.io/badge/.NET-10%20LTS-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 10 LTS" />
-    <img src="https://img.shields.io/badge/ASP.NET%20Core-Web%20API-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="ASP.NET Core Web API" />
+    <img alt="C#" src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" />
+    <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&amp;logo=dotnet&amp;logoColor=white" />
+    <img alt="ASP.NET Core Web API" src="https://img.shields.io/badge/ASP.NET%20Core-Web%20API-2563EB?style=for-the-badge" />
   </p>
   <p>
-    <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-    <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
-    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-    <img src="https://img.shields.io/badge/Visual%20Studio-5C2D91?style=for-the-badge&logo=visualstudio&logoColor=white" alt="Visual Studio" />
+    <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&amp;logo=html5&amp;logoColor=white" />
+    <img alt="CSS" src="https://img.shields.io/badge/CSS-1572B6?style=flat-square&amp;logo=css&amp;logoColor=white" />
+    <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=black" />
+    <img alt="6 thuật toán" src="https://img.shields.io/badge/Algorithms-6-0E7490?style=flat-square" />
+    <img alt="Hoàn thành chức năng chính" src="https://img.shields.io/badge/Status-Core%20features%20complete-16A34A?style=flat-square" />
   </p>
-  <p>
-    <img src="https://img.shields.io/badge/Algorithms-6-0E7490?style=flat-square" alt="6 thuật toán mục tiêu" />
-    <img src="https://img.shields.io/badge/Platform-Web-2563EB?style=flat-square" alt="Nền tảng Web" />
-    <img src="https://img.shields.io/badge/Order-ASC%20%2F%20DESC-16A34A?style=flat-square" alt="Tăng dần và giảm dần" />
-    <img src="https://img.shields.io/badge/Status-In%20development-F59E0B?style=flat-square" alt="Đang phát triển" />
-  </p>
-  <p><em>Học giải thuật bằng cách <strong>nhìn thấy từng bước xử lý</strong> — từ so sánh, hoán đổi đến chia, trộn và phân hoạch.</em></p>
+  <p><em>Trực quan hóa từng phép so sánh, hoán đổi, dịch chuyển và trạng thái của thuật toán.</em></p>
 </div>
 
 ---
 
-## 🌟 Giới thiệu
+## 1. Giới thiệu
 
-Trong học phần **Cấu trúc dữ liệu và Giải thuật**, việc chỉ quan sát giả mã hoặc mã nguồn có thể khiến người học khó hình dung quá trình sắp xếp. Đề tài hướng đến xây dựng một **website mô phỏng trực quan sáu giải thuật sắp xếp thông dụng**, hỗ trợ sinh viên học tập và giảng viên minh họa trên lớp.
+**Sorting Algorithm Visualizer** là ứng dụng web hỗ trợ học tập môn Cấu trúc dữ liệu và Giải thuật. Thay vì chỉ xem kết quả sắp xếp, người dùng có thể quan sát từng bước xử lý của sáu thuật toán, theo dõi mã C# minh họa, biến trạng thái và thống kê thao tác trong quá trình mô phỏng.
 
-Hệ thống sử dụng **C# và ASP.NET Core Web API** để xử lý thuật toán ở backend. Frontend được xây dựng bằng **HTML, CSS và JavaScript**, nhận dữ liệu JSON từ API và tái hiện từng bước dưới dạng hoạt ảnh trên trình duyệt.
+Backend sử dụng **C# và ASP.NET Core Web API** để thực hiện thuật toán và ghi lại các trạng thái. Frontend sử dụng **HTML, CSS và JavaScript thuần** để xây dựng đồ họa, hoạt ảnh và bộ điều khiển. Hai thành phần được phục vụ bởi cùng ứng dụng ASP.NET Core; hệ thống không yêu cầu cơ sở dữ liệu hay framework JavaScript.
 
-> **Ý tưởng giao diện:** Sáu lựa chọn thuật toán nằm ở phía trên, kết hợp bộ chọn thứ tự tăng dần/giảm dần và khu vực chuẩn bị dữ liệu. Phía dưới là một vùng đồ họa dùng chung, chỉ hiển thị thuật toán đang được chọn.
+## 2. Giao diện chương trình
 
----
+### Selection Sort — giao diện tối
 
-## 🎯 Mục tiêu đồ án
+![Mô phỏng Selection Sort trong giao diện tối](docs/images/selection-dark.png)
 
-- Nghiên cứu nguyên lý, độ phức tạp thời gian, bộ nhớ phụ và tính ổn định của sáu giải thuật.
-- Cài đặt sáu giải thuật bằng C#, hỗ trợ sắp xếp mảng số nguyên theo thứ tự **tăng dần (ASC)** hoặc **giảm dần (DESC)**.
-- Xây dựng ASP.NET Core Web API để cung cấp kết quả, danh sách các bước và thống kê thao tác dưới dạng JSON.
-- Cho phép người dùng nhập dãy số thủ công hoặc tạo dãy số ngẫu nhiên.
-- Xây dựng giao diện mô phỏng có khả năng bắt đầu, tạm dừng, tiếp tục, đặt lại và điều chỉnh tốc độ.
-- Kiểm thử tính đúng đắn của kết quả và sự nhất quán giữa các bước thuật toán với hoạt ảnh.
-
----
-
-## 🧠 Sáu giải thuật được nghiên cứu
-
-| Giải thuật         | Ý tưởng chính                                                    |  Tốt nhất   | Trung bình |  Xấu nhất  | Bộ nhớ phụ | Ổn định |
-| :----------------- | :--------------------------------------------------------------- | :---------: | :--------: | :--------: | :--------: | :-----: |
-| **Selection Sort** | Chọn phần tử nhỏ nhất hoặc lớn nhất đưa về đầu vùng chưa sắp xếp |    O(n²)    |   O(n²)    |   O(n²)    |    O(1)    |  Không  |
-| **Bubble Sort**    | So sánh và đổi chỗ các phần tử kề nhau khi sai thứ tự            |    O(n)¹    |   O(n²)    |   O(n²)    |    O(1)    |   Có    |
-| **Insertion Sort** | Chèn phần tử vào đúng vị trí trong đoạn đã có thứ tự             |    O(n)     |   O(n²)    |   O(n²)    |    O(1)    |   Có    |
-| **Merge Sort**     | Chia dãy thành các phần nhỏ rồi trộn theo thứ tự yêu cầu         | O(n log n)  | O(n log n) | O(n log n) |    O(n)    |   Có    |
-| **Quick Sort**     | Chọn pivot, phân hoạch và xử lý các dãy con                      | O(n log n)  | O(n log n) |   O(n²)    | O(log n)²  |  Không  |
-| **Heap Sort**      | Xây dựng heap, đưa phần tử ở gốc về cuối vùng chưa sắp xếp       | O(n log n)³ | O(n log n) | O(n log n) |   O(1)⁴    |  Không  |
-
-¹ Bubble Sort có kiểm tra dừng sớm.  
-² Bộ nhớ ngăn xếp đệ quy của Quick Sort trong trường hợp trung bình; trường hợp xấu nhất có thể là O(n).  
-³ Heap Sort có giới hạn trên O(n log n); số thao tác thực tế có thể thấp hơn trên một số đầu vào, tùy cách cài đặt.  
-⁴ Với thao tác hiệu chỉnh heap bằng vòng lặp.
-
-> Bảng thể hiện độ phức tạp của các thuật toán cơ bản, chưa tính chi phí ghi và lưu các bản sao trạng thái phục vụ mô phỏng. Tính ổn định được xét với các cách cài đặt thông dụng tương ứng.
+### Heap Sort — giao diện sáng
 
 <details>
-<summary><strong>🔎 Xem quy tắc sắp xếp theo hai chiều và thao tác mô phỏng</strong></summary>
+<summary>Xem giao diện mô phỏng cây Heap</summary>
 
-| Thuật toán     | Tăng dần                                      | Giảm dần                                      | Trạng thái cần làm nổi bật                     |
-| :------------- | :-------------------------------------------- | :-------------------------------------------- | :--------------------------------------------- |
-| Selection Sort | Chọn phần tử nhỏ nhất                         | Chọn phần tử lớn nhất                         | Ứng viên, so sánh, hoán đổi, vị trí hoàn thành |
-| Bubble Sort    | Đổi chỗ khi phần tử trước lớn hơn phần tử sau | Đổi chỗ khi phần tử trước nhỏ hơn phần tử sau | Cặp phần tử kề nhau, đoạn cuối đã hoàn thành   |
-| Insertion Sort | Dịch các phần tử lớn hơn key sang phải        | Dịch các phần tử nhỏ hơn key sang phải        | Key, dịch chuyển, vị trí chèn                  |
-| Merge Sort     | Ưu tiên giá trị nhỏ hơn khi trộn              | Ưu tiên giá trị lớn hơn khi trộn              | Các dãy con, vùng trộn, thao tác ghi           |
-| Quick Sort     | Phân hoạch theo thứ tự tăng dần               | Đảo chiều quy tắc so sánh khi phân hoạch      | Pivot, vùng phân hoạch, hoán đổi               |
-| Heap Sort      | Max-heap                                      | Min-heap                                      | Gốc heap, hiệu chỉnh heap, vùng đã hoàn thành  |
+![Mô phỏng Heap Sort với cây nhị phân trong giao diện sáng](docs/images/heap-light.png)
 
 </details>
 
----
+> Ảnh được chụp từ HTML, CSS và JavaScript của phiên bản hiện tại, chạy với phản hồi API giả lập để minh họa giao diện. Đây không phải ảnh kiểm thử tích hợp Backend C#.
 
-## ✨ Các chức năng dự kiến
+## 3. Tính năng đã triển khai
 
-| Nhóm chức năng          | Mô tả                                                                             |
-| :---------------------- | :-------------------------------------------------------------------------------- |
-| 🔢 **Nhập dữ liệu**     | Nhập thủ công dãy số nguyên.                                                      |
-| 🎲 **Tạo ngẫu nhiên**   | Chọn số lượng phần tử và khoảng giá trị, sinh dãy ngay trên trình duyệt.          |
-| 🧩 **Chọn thuật toán**  | Lựa chọn một trong sáu thuật toán trên cùng giao diện.                            |
-| ↕️ **Chọn thứ tự**      | Chọn tăng dần hoặc giảm dần, mặc định tăng dần.                                   |
-| ▶️ **Điều khiển**       | Bắt đầu, tạm dừng, tiếp tục và đặt lại tiến trình mô phỏng.                       |
-| 🎚️ **Tốc độ**           | Điều chỉnh độ trễ giữa các bước hiển thị mà không cần chạy lại thuật toán.        |
-| 🎨 **Trực quan hóa**    | Biểu diễn các phần tử bằng cột, làm nổi bật các thao tác và vị trí đã hoàn thành. |
-| 📈 **Thống kê**         | Hiển thị kết quả, số lần so sánh, hoán đổi và di chuyển/ghi phần tử.              |
-| ⚠️ **Kiểm tra dữ liệu** | Thông báo dữ liệu không hợp lệ và lỗi kết nối API.                                |
+| Nhóm tính năng | Mô tả |
+| --- | --- |
+| Lựa chọn thuật toán | Selection, Bubble, Insertion, Merge, Quick và Heap Sort. |
+| Dữ liệu đầu vào | Nhập 1–10 số nguyên phân cách bằng dấu phẩy; hỗ trợ số âm, số 0 và giá trị trùng lặp. |
+| Tạo dữ liệu ngẫu nhiên | Chọn số lượng phần tử, giá trị nhỏ nhất và lớn nhất. |
+| Chiều sắp xếp | Tăng dần (ASC) hoặc giảm dần (DESC). |
+| Điều khiển mô phỏng | Bắt đầu, tạm dừng, tiếp tục, bước trước, bước tiếp, đặt lại và tua thanh tiến trình. |
+| Tốc độ | 0.25x, 0.5x, 1x, 1.5x, 2x, 3x và 4x. |
+| Đồ họa | Biểu đồ cột, con trỏ, khung phạm vi, key, buffer và cây Heap tùy thuật toán. |
+| Hỗ trợ học tập | Mã C# rút gọn có tô sáng dòng tương ứng, biến trạng thái, mô tả từng bước, nguyên lý, ưu và nhược điểm. |
+| Thống kê | Số lần so sánh, hoán đổi, dịch chuyển/chèn/sao chép và tiến trình. |
+| Hiệu ứng | Neon Glow, chuyển động theo thao tác và Completion Wave khi hoàn thành. |
+| Giao diện | Dark Mode, Light Mode, bố cục responsive, lưu lựa chọn thuật toán và giao diện bằng localStorage. |
+| Xử lý lỗi | Kiểm tra dữ liệu hai phía; hủy yêu cầu fetch cũ và bỏ qua phản hồi lỗi thời. |
 
-Dữ liệu ngẫu nhiên được dự kiến tạo bằng JavaScript (`Math.random()`), không cần một API riêng. Cả dữ liệu nhập thủ công và dữ liệu ngẫu nhiên đều được gửi dưới dạng mảng số nguyên cho cùng một API sắp xếp.
+### Quy ước màu sắc
 
----
+| Trạng thái | Màu chủ đạo (Dark Mode) |
+| --- | --- |
+| Chưa xử lý | Tím |
+| So sánh | Cyan |
+| Hoán đổi | Hồng |
+| Được chọn / Pivot | Vàng |
+| Dịch chuyển | Cyan, có viền đánh dấu ở bước `move` |
+| Đã hoàn thành | Xanh lá |
 
-## 🏗️ Kiến trúc hệ thống
+Màu sắc được điều chỉnh theo Light Mode; key, buffer, đường nối Heap và khung xử lý có thêm hiệu ứng riêng.
+
+## 4. Các thuật toán sắp xếp
+
+| Thuật toán | Tốt nhất | Trung bình | Xấu nhất | Bộ nhớ phụ | Ổn định |
+| --- | --- | --- | --- | --- | --- |
+| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) | Không |
+| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) | Có |
+| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) | Có |
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) | Có |
+| Quick Sort | O(n log n) | O(n log n) | O(n²) | O(log n) TB; O(n) xấu nhất | Không |
+| Heap Sort | O(n)* | O(n log n) | O(n log n) | O(1) | Không |
+
+- Bubble Sort dừng sớm khi một lượt duyệt không có hoán đổi.
+- Quick Sort dùng phân hoạch Lomuto với pivot ở cuối đoạn; phân hoạch mất cân bằng có thể dẫn đến O(n²).
+- *Heap Sort:* bản Heapify dùng vòng lặp và dừng sớm khi các giá trị bằng nhau, nên với mảng toàn giá trị bằng nhau có thể đạt O(n). Với các khóa phân biệt, trường hợp tốt nhất thường được trình bày là O(n log n).
+- Bảng trên mô tả **thuật toán cốt lõi**, không tính việc sao chép mảng đầu vào, ghi/lưu `SortStep`, `SortedIndices`, buffer và dữ liệu đồ họa. Nếu có S bước, riêng việc lưu ảnh chụp toàn mảng cho từng bước có chi phí O(S × n) bộ nhớ và thời gian sao chép.
+
+<details>
+<summary><strong>Chi tiết mô phỏng từng thuật toán</strong></summary>
+
+| Thuật toán | Nội dung mô phỏng |
+| --- | --- |
+| Selection | Duyệt ứng viên nhỏ nhất/lớn nhất, con trỏ `i`, `j`, `sel`, hoán đổi và cố định vị trí. |
+| Bubble | So sánh cặp kề nhau `j`, `j+1`, hoán đổi và thu hẹp phạm vi chưa sắp xếp. |
+| Insertion | Lấy `key` khỏi mảng, biểu diễn ô trống, dịch chuyển phần tử và chèn key. |
+| Merge | Chia đoạn, hai con trỏ `i`, `j`, đưa phần tử xuống buffer và sao chép về mảng chính với con trỏ `k`. |
+| Quick | Chọn pivot, phân hoạch, cập nhật `i`, `j` và đánh dấu phạm vi. |
+| Heap | Max Heap khi tăng dần, Min Heap khi giảm dần; hiển thị cây nhị phân, `root`, `L`, `R`, `sel`, đường nối và Rise/Sink. |
+
+</details>
+
+## 5. Kiến trúc hệ thống
 
 ```mermaid
 flowchart TD
-    A["Người dùng"] --> B["Frontend: HTML / CSS / JavaScript"]
-    B --> C["Nhập hoặc tạo dãy, chọn thuật toán và thứ tự"]
-    C -->|"HTTP POST /api/sort · JSON"| D["ASP.NET Core Web API"]
-    D --> E["Kiểm tra đầu vào và chọn giải thuật"]
-    E --> F["C# Services: sắp xếp và ghi nhận SortStep"]
-    F --> G["Kết quả, danh sách bước, thống kê"]
-    G -->|"HTTP 200 · JSON"| H["JavaScript phát hoạt ảnh"]
-    H --> I["Vùng đồ họa dùng chung"]
-    J["Tạm dừng / Tiếp tục / Đặt lại / Tốc độ"] --> H
+    U[Người dùng] --> F[Frontend: main.js và utils.js]
+    F --> A[api.js - POST /api/sort]
+    A --> C[SortController.cs]
+    C --> S[6 Sorting Services bằng C#]
+    S --> R[SortResponse - JSON chứa các SortStep và thống kê]
+    R --> F
+    F --> P[Player - điều khiển tiến trình]
+    P --> V[Visualizer - quản lý và hiển thị frame]
+    V --> M[6 module đồ họa]
+    M --> D[Biểu đồ, con trỏ, cây Heap và hoạt ảnh]
 ```
 
-Hệ thống được chia thành ba thành phần chính:
+**Luồng xử lý:** Người dùng chọn thuật toán, chiều sắp xếp và nhập dữ liệu. Khi nhấn Áp dụng dữ liệu, Frontend kiểm tra đầu vào rồi gửi một yêu cầu HTTP POST. Backend chạy thuật toán, ghi từng trạng thái và trả về toàn bộ kết quả JSON. Frontend xây dựng các frame và thống kê tích lũy. Player điều phối việc hiển thị, tua và chạy lại từ dữ liệu đã nhận mà không gọi API ở từng bước.
 
-| Thành phần   | Vai trò                                                                  |
-| :----------- | :----------------------------------------------------------------------- |
-| **Frontend** | Chuẩn bị dữ liệu, tiếp nhận lựa chọn, gửi yêu cầu và hiển thị hoạt ảnh.  |
-| **Web API**  | Xác thực dữ liệu đầu vào, gọi giải thuật C# và đóng gói phản hồi JSON.   |
-| **Services** | Thực hiện thuật toán, lưu trạng thái mảng và các thao tác tại từng bước. |
+### Tổ chức các module Visualizer
 
-Frontend dự kiến được phục vụ từ `wwwroot` của cùng ứng dụng ASP.NET Core. Trình duyệt nhận toàn bộ danh sách bước sau mỗi yêu cầu sắp xếp, sau đó điều khiển hoạt ảnh tại chỗ; không gọi API cho từng khung hình.
+| File | Trách nhiệm |
+| --- | --- |
+| `visualizer.js` | Quản lý trạng thái, nạp dữ liệu, điều phối hiển thị và tốc độ. |
+| `frames.js` | Xây dựng frame và duy trì ID phần tử qua các bước, kể cả giá trị trùng nhau. |
+| `bars.js` | Tạo, định vị, định kích thước, tô màu cột và hiển thị ô trống. |
+| `heap.js` | Tạo, cập nhật cây Heap, đường nối, con trỏ và chuyển động nút. |
+| `pointers.js` | Hiển thị con trỏ, xử lý trùng vị trí và khung phạm vi. |
+| `transfers.js` | Animation lấy/chèn key, đưa phần tử vào buffer và sao chép ngược lại. |
+| `effects.js` | Quản lý Completion Wave, hủy hiệu ứng và đồng bộ tốc độ. |
 
-**Cơ sở dữ liệu:** Không sử dụng hệ quản trị cơ sở dữ liệu. Dữ liệu chỉ tồn tại trong bộ nhớ khi xử lý yêu cầu hoặc trong phiên mô phỏng trên trình duyệt.
+### Tối ưu và bảo trì
 
----
+- **Thống kê tích lũy:** tính trước O(S) thời gian và O(S) bộ nhớ; truy xuất thống kê ở mỗi bước O(1), với S là số bước do API trả về.
+- **AbortController + requestVersion:** hủy fetch cũ khi thay đổi dữ liệu hoặc thuật toán, đồng thời ngăn phản hồi cũ ghi đè trạng thái mới. Không bảo đảm tiến trình C# phía máy chủ dừng ngay lập tức.
+- **ID phần tử cố định:** giữ nhận dạng cột và nút khi hoán đổi; dùng ID tạm khi sao chép trong Merge Sort.
+- **Module hóa:** phân chia trách nhiệm, thuận tiện bảo trì và kiểm thử riêng.
+- **Reduced Motion:** hạn chế hoạt ảnh theo thiết lập `prefers-reduced-motion` của người dùng.
 
-## 📁 Cấu trúc mã nguồn
-
-Cấu trúc dưới đây là thiết kế dự kiến của project `SortingVisualizer` khi hoàn thiện:
+## 6. Cấu trúc thư mục
 
 ```text
-SortingVisualizer/
-├── Controllers/
-│   └── SortController.cs
-├── Models/
-│   ├── SortRequest.cs
-│   ├── SortResponse.cs
-│   └── SortStep.cs
-├── Services/
-│   ├── SelectionSort.cs
-│   ├── BubbleSort.cs
-│   ├── InsertionSort.cs
-│   ├── MergeSort.cs
-│   ├── QuickSort.cs
-│   └── HeapSort.cs
-├── wwwroot/
-│   ├── index.html
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── script.js
-├── Properties/
-│   └── launchSettings.json
-├── Program.cs
-├── appsettings.json
-├── SortingVisualizer.http
-└── SortingVisualizer.csproj
+DoAnCoSoNganh/
+├── .gitignore
+├── README.md
+├── docs/
+│   └── images/                 # Ảnh minh họa đi kèm README
+│       ├── selection-dark.png
+│       └── heap-light.png
+└── SortingVisualizer/
+    ├── SortingVisualizer.slnx
+    └── SortingVisualizer/
+        ├── Controllers/
+        │   └── SortController.cs
+        ├── Models/
+        │   ├── SortRequest.cs
+        │   ├── SortResponse.cs
+        │   └── SortStep.cs
+        ├── Services/
+        │   ├── SelectionSort.cs
+        │   ├── BubbleSort.cs
+        │   ├── InsertionSort.cs
+        │   ├── MergeSort.cs
+        │   ├── QuickSort.cs
+        │   └── HeapSort.cs
+        ├── Properties/
+        │   └── launchSettings.json
+        ├── wwwroot/
+        │   ├── index.html
+        │   ├── favicon.svg
+        │   ├── css/
+        │   │   └── style.css
+        │   └── js/
+        │       ├── algorithms.js
+        │       ├── api.js
+        │       ├── main.js
+        │       ├── player.js
+        │       ├── utils.js
+        │       ├── visualizer.js
+        │       └── visualization/
+        │           ├── frames.js
+        │           ├── bars.js
+        │           ├── heap.js
+        │           ├── pointers.js
+        │           ├── transfers.js
+        │           └── effects.js
+        ├── Program.cs
+        ├── appsettings.json
+        ├── appsettings.Development.json
+        ├── SortingVisualizer.csproj
+        └── SortingVisualizer.http
 ```
 
-- `Models`: Định nghĩa yêu cầu, phản hồi và dữ liệu mỗi bước mô phỏng; `SortStatistics` được đặt trong `SortResponse.cs` theo thiết kế hiện tại.
-- `Services`: Chứa các thuật toán sắp xếp viết bằng C#.
-- `Controllers`: Tiếp nhận và xử lý yêu cầu HTTP.
-- `wwwroot`: Chứa các tệp HTML, CSS và JavaScript.
-- `SortingVisualizer.http`: Dùng để gửi yêu cầu kiểm thử API ngay trong Visual Studio.
+Các thư mục `.vs`, `bin`, `obj` và cấu hình cá nhân `.csproj.user` không thuộc mã nguồn cần lưu trên Git.
 
-Các tệp chưa được triển khai sẽ được bổ sung trong quá trình phát triển.
+## 7. Công nghệ sử dụng
 
----
+| Công nghệ | Vai trò |
+| --- | --- |
+| C# / .NET 10 (`net10.0`) | Cài đặt sáu thuật toán, mô hình dữ liệu và xử lý Backend. |
+| ASP.NET Core Web API | Định tuyến, kiểm tra yêu cầu, trả JSON và phục vụ file tĩnh. |
+| OpenAPI | Mô tả API trong môi trường Development; package `Microsoft.AspNetCore.OpenApi`. |
+| HTML5 / CSS | Cấu trúc giao diện, Grid, Flexbox, responsive, biến CSS và hiệu ứng. |
+| JavaScript ES Modules | Điều khiển giao diện, Fetch API, quản lý frame và hoạt ảnh. |
+| SVG / Web Animations API | Vẽ cây Heap, tạo hoạt ảnh di chuyển và Completion Wave. |
+| Visual Studio | Phát triển, biên dịch, gỡ lỗi và chạy các request `.http`. |
+| Git / GitHub / GitHub Desktop | Quản lý phiên bản và chia sẻ mã nguồn. |
 
-## 🔌 Thiết kế Web API
+## 8. Cài đặt và chạy dự án
 
-**Endpoint:** `POST /api/sort`
+### Yêu cầu
 
-**Content-Type:** `application/json`
+- .NET 10 SDK.
+- Visual Studio hỗ trợ .NET 10, cài workload **ASP.NET and web development** (nếu chạy bằng IDE).
+- Trình duyệt hiện đại hỗ trợ ES Modules, CSS `color-mix()` và Web Animations API, chẳng hạn Chrome hoặc Edge phiên bản mới.
+- Không cần cài Node.js, npm hoặc hệ quản trị cơ sở dữ liệu để chạy ứng dụng.
 
-### Yêu cầu (Request)
+### Cách 1 — Visual Studio
 
-```json
-{
-  "algorithm": "selection",
-  "values": [5, 2, 4, 1],
-  "order": "desc"
-}
-```
+1. Clone repository hoặc tải ZIP từ GitHub và giải nén.
+2. Mở `SortingVisualizer/SortingVisualizer.slnx` bằng Visual Studio.
+3. Khôi phục NuGet nếu cần, chọn **Build → Build Solution**.
+4. Chọn launch profile **https**, chạy bằng `F5` hoặc `Ctrl + F5`.
+5. Truy cập `https://localhost:7155/` nếu trình duyệt không tự mở.
 
-| Trường      | Ý nghĩa                                                                                                |
-| :---------- | :----------------------------------------------------------------------------------------------------- |
-| `algorithm` | Mã thuật toán: `selection`, `bubble`, `insertion`, `merge`, `quick`, `heap` (theo phạm vi hoàn thiện). |
-| `values`    | Mảng số nguyên cần sắp xếp.                                                                            |
-| `order`     | `asc` hoặc `desc`; mặc định `asc`.                                                                     |
-
-### Phản hồi (Response)
-
-Ví dụ minh họa một phản hồi rút gọn của Selection Sort với yêu cầu trên:
-
-```json
-{
-  "algorithm": "selection",
-  "order": "desc",
-  "original": [5, 2, 4, 1],
-  "sorted": [5, 4, 2, 1],
-  "statistics": {
-    "comparisons": 6,
-    "swaps": 1,
-    "moves": 0
-  }
-}
-```
-
-Phản hồi đầy đủ còn có trường `steps` chứa toàn bộ danh sách bước. Mỗi bước có cấu trúc cơ bản sau (ví dụ ở lượt thứ hai):
-
-```json
-{
-  "type": "compare",
-  "array": [5, 2, 4, 1],
-  "indices": [1, 2],
-  "sortedIndices": [0],
-  "description": "So sánh 2 và 4"
-}
-```
-
-| Trường trong `SortStep` | Ý nghĩa                                                             |
-| :---------------------- | :------------------------------------------------------------------ |
-| `type`                  | Loại thao tác, ví dụ `compare`, `select`, `swap`, `sorted`, `done`. |
-| `array`                 | Bản sao trạng thái mảng tại bước hiện tại.                          |
-| `indices`               | Chỉ số các phần tử đang được xử lý (bắt đầu từ 0).                  |
-| `sortedIndices`         | Chỉ số các phần tử đã được xác định ở đúng vị trí cuối cùng.        |
-| `description`           | Mô tả thao tác giúp người học theo dõi.                             |
-
-Các trường đặc thù như pivot, phạm vi trộn và kích thước heap có thể được bổ sung khi triển khai các thuật toán tương ứng.
-
-Theo thiết kế hiện tại, API kiểm tra tên thuật toán, chiều sắp xếp và mảng đầu vào, giới hạn tối đa **50 phần tử** cho mỗi yêu cầu để kiểm soát kích thước dữ liệu mô phỏng. Giới hạn này có thể thay đổi khi kiểm thử. API trả về HTTP 400 cho yêu cầu không hợp lệ.
-
----
-
-## 🛠️ Công nghệ sử dụng
-
-| Công nghệ / Công cụ      | Vai trò                                                            |
-| :----------------------- | :----------------------------------------------------------------- |
-| **C#**                   | Cài đặt thuật toán và ghi nhận từng bước xử lý.                    |
-| **.NET 10 (LTS)**        | Nền tảng biên dịch và thực thi backend.                            |
-| **ASP.NET Core Web API** | Xử lý HTTP, xác thực yêu cầu và cung cấp phản hồi JSON.            |
-| **HTML**                 | Xây dựng cấu trúc giao diện website.                               |
-| **CSS**                  | Thiết kế bố cục, màu sắc và hiệu ứng chuyển trạng thái.            |
-| **JavaScript**           | Tạo dãy ngẫu nhiên, gọi API bằng Fetch API và điều khiển hoạt ảnh. |
-| **JSON / HTTP**          | Trao đổi dữ liệu giữa frontend và backend.                         |
-| **OpenAPI**              | Mô tả các endpoint của Web API.                                    |
-| **Visual Studio**        | Lập trình, biên dịch, kiểm thử và gỡ lỗi.                          |
-| **Git / GitHub**         | Quản lý phiên bản và lưu trữ mã nguồn.                             |
-
----
-
-## 🚀 Hướng dẫn mở và chạy dự án
-
-### Yêu cầu môi trường
-
-- Visual Studio hỗ trợ .NET 10, đã cài workload **ASP.NET and web development**.
-- **.NET 10 SDK**.
-- Trình duyệt web hiện đại như Chrome, Edge hoặc Firefox.
-- Git hoặc GitHub Desktop nếu muốn clone repository và quản lý phiên bản.
-
-### Cách 1: Chạy bằng Visual Studio
-
-1. Clone repository bằng GitHub Desktop hoặc tải bằng **Code → Download ZIP** và giải nén.
-2. Mở file solution (`.sln` hoặc `.slnx`) bằng Visual Studio; nếu chỉ có `.csproj`, mở project tương ứng.
-3. Đợi khôi phục các gói NuGet, chọn **Build → Build Solution**.
-4. Chọn launch profile `https` và nhấn **F5** hoặc **Ctrl + F5**.
-5. Xem địa chỉ máy chủ tại dòng `Now listening on:` trong cửa sổ Terminal.
-6. Khi frontend đã được triển khai và cấu hình phục vụ tệp tĩnh, mở địa chỉ đó trên trình duyệt.
-
-### Cách 2: Chạy bằng .NET CLI
-
-Mở Terminal tại thư mục chứa `SortingVisualizer.csproj`, sau đó chạy:
+### Cách 2 — .NET CLI
 
 ```bash
+git clone https://github.com/plcongg270906/DoAnCoSoNganh.git
+cd DoAnCoSoNganh/SortingVisualizer/SortingVisualizer
+
 dotnet restore
 dotnet build
-dotnet run
+dotnet dev-certs https --trust
+dotnet run --launch-profile https
 ```
 
-Sử dụng địa chỉ được in ra trên Terminal. Cổng có thể khác nhau tùy cấu hình `launchSettings.json`.
+Mở `https://localhost:7155/`. Profile HTTPS hiện tại cũng khai báo HTTP tại `http://localhost:5007`, được cấu hình chuyển hướng sang HTTPS. Nếu cổng bị thay đổi, dùng địa chỉ `Now listening on` trong Terminal. Không mở trực tiếp `index.html` bằng `file://` vì Frontend cần gọi API cùng nguồn.
 
-### Kiểm thử API trong Visual Studio
+### Hướng dẫn sử dụng
 
-Khi `SortController.cs` đã được hoàn thiện và ứng dụng đang chạy, mở file `SortingVisualizer.http`, điều chỉnh địa chỉ máy chủ cho đúng với Terminal, rồi gửi yêu cầu:
+1. Chọn thuật toán và chiều sắp xếp.
+2. Nhập dãy số (ví dụ `5, 2, 4, 1, 3`) hoặc tạo dãy ngẫu nhiên.
+3. Nhấn **Áp dụng dữ liệu** để chuẩn bị các bước mô phỏng.
+4. Nhấn **Bắt đầu**, sử dụng các nút điều khiển hoặc kéo thanh tiến trình để quan sát từng bước.
+5. Theo dõi vùng mã C# rút gọn, trạng thái biến, mô tả và thống kê thao tác.
 
-```http
-@SortingVisualizer_HostAddress = https://localhost:7155
+## 9. Web API
 
-POST {{SortingVisualizer_HostAddress}}/api/sort
-Content-Type: application/json
+**Endpoint:** `POST /api/sort`  
+**Content-Type:** `application/json`  
+**Địa chỉ HTTPS mặc định:** `https://localhost:7155/api/sort`
 
+### Request
+
+```json
 {
   "algorithm": "selection",
-  "values": [5, 2, 4, 1],
+  "values": [2, 1],
   "order": "asc"
 }
 ```
 
-Kết quả mong đợi: HTTP 200, mảng `sorted` là `[1, 2, 4, 5]`. Đổi `order` thành `desc` để kiểm tra kết quả `[5, 4, 2, 1]`.
+| Trường | Kiểu | Quy tắc |
+| --- | --- | --- |
+| `algorithm` | string | `selection`, `bubble`, `insertion`, `merge`, `quick`, `heap`. |
+| `values` | int[] | Không được null; tối đa 10 phần tử kiểu Int32, từ -2147483648 đến 2147483647. API chấp nhận `[]`; giao diện yêu cầu tối thiểu một phần tử. |
+| `order` | string | `asc` hoặc `desc`, mặc định `asc` nếu không truyền. |
 
-> Địa chỉ `https://localhost:7155` là ví dụ theo cấu hình phát triển đã sử dụng; thay bằng địa chỉ thực tế khi chạy. Nếu HTTPS báo lỗi chứng chỉ trên máy phát triển, có thể dùng `dotnet dev-certs https --trust` để tin cậy chứng chỉ phát triển.
+### Response
 
-> Dự án hiện đang phát triển backend. Nếu chưa có frontend hoặc chưa cấu hình phục vụ `wwwroot`, truy cập đường dẫn `/` có thể trả về 404 dù máy chủ API vẫn hoạt động. GitHub chỉ lưu mã nguồn; GitHub Pages không trực tiếp chạy backend ASP.NET Core.
+HTTP `200 OK` trả về đối tượng `SortResponse` gồm:
 
----
+| Trường | Ý nghĩa |
+| --- | --- |
+| `algorithm`, `order` | Thuật toán và chiều sắp xếp. |
+| `original` | Mảng đầu vào. |
+| `sorted` | Mảng đã sắp xếp. |
+| `steps` | Danh sách các đối tượng `SortStep`. |
+| `statistics` | Tổng số lần `comparisons`, `swaps`, `moves`. |
 
-## 🧪 Kế hoạch kiểm thử
+Với request ví dụ trên, kết quả là `sorted = [1, 2]`, `statistics = { "comparisons": 1, "swaps": 1, "moves": 0 }`.
 
-| Trường hợp                        | Tiêu chí kiểm tra                                                                       |
-| :-------------------------------- | :-------------------------------------------------------------------------------------- |
-| Dãy ngẫu nhiên                    | Sắp xếp đúng theo cả hai chiều.                                                         |
-| Dãy tăng dần / giảm dần           | Xử lý đúng khi đầu vào đã có thứ tự hoặc ngược thứ tự yêu cầu.                          |
-| Giá trị trùng lặp                 | Bảo toàn số lượng và giá trị của các phần tử.                                           |
-| Số âm và số 0                     | So sánh và sắp xếp đúng các giá trị số nguyên.                                          |
-| Mảng rỗng / một phần tử           | Không phát sinh lỗi; không thực hiện thao tác sắp xếp không cần thiết.                  |
-| Mảng null / dữ liệu sai định dạng | API từ chối dữ liệu không hợp lệ.                                                       |
-| Thuật toán / chiều không hợp lệ   | Trả về lỗi phù hợp.                                                                     |
-| Mô phỏng và điều khiển            | Các bước, màu sắc, thống kê, tạm dừng, tiếp tục, đặt lại và tốc độ hoạt động nhất quán. |
+Một bước `compare` của Selection Sort trong ví dụ có cấu trúc như sau:
 
-Kiểm thử từng thuật toán theo cả `asc` và `desc`, đối chiếu mảng kết quả, bảo toàn dữ liệu đầu vào và kiểm tra các bước hiển thị có phản ánh đúng thao tác thực tế hay không.
+```json
+{
+  "type": "compare",
+  "array": [2, 1],
+  "indices": [0, 1],
+  "sortedIndices": [],
+  "description": "So sánh 2 và 1",
+  "keyValue": null,
+  "holeIndex": null,
+  "mergeRange": [],
+  "mergeBuffer": null,
+  "pivotIndex": null,
+  "partitionRange": [],
+  "heapSize": null,
+  "pointers": { "i": 0, "j": 1, "selectedIndex": 0 }
+}
+```
 
-Số lần so sánh và hoán đổi được thống kê riêng với số lần di chuyển/ghi. Thời gian phát hoạt ảnh không được xem là thời gian thực thi của thuật toán.
+Các trường phụ thuộc thuật toán: `keyValue` và `holeIndex` cho Insertion; `mergeRange` và `mergeBuffer` cho Merge; `pivotIndex` và `partitionRange` cho Quick; `heapSize` cho Heap. `pointers` lưu tên và vị trí con trỏ.
 
----
+**Quy ước thống kê:** `comparisons` đếm `compare`; `swaps` đếm `swap`; `moves` đếm `move`, `insert` và `copy`, không tính hoán đổi. Frontend bổ sung frame `initial` ở tiến trình 0; frame này không phải một bước do Backend trả về.
 
-## 📌 Tiến độ phát triển
+**Xử lý lỗi:** API trả `400 Bad Request` với yêu cầu sai; ví dụ mảng null, thuật toán không hỗ trợ, chiều không hợp lệ, quá 10 phần tử hoặc sai kiểu dữ liệu. Frontend hiển thị thông báo phù hợp và không báo lỗi kết nối cho yêu cầu chủ động hủy.
 
-Cập nhật theo phần mã nguồn và tiến độ lập trình đã trao đổi; chưa xác nhận kết quả kiểm thử tích hợp trên repository.
+Trong môi trường Development, tài liệu OpenAPI mặc định được cung cấp tại `/openapi/v1.json`.
 
-- [x] Khởi tạo dự án ASP.NET Core Web API trên .NET 10.
-- [x] Xây dựng lớp `SortStep` lưu trạng thái mô phỏng.
-- [x] Viết Selection Sort hỗ trợ tăng dần, giảm dần và ghi nhận các bước.
-- [ ] Hoàn thiện và kiểm thử `SortRequest`, `SortResponse`, `SortController` và endpoint `/api/sort`.
-- [ ] Xây dựng giao diện và hoạt ảnh Selection Sort.
-- [ ] Tích hợp nhập thủ công, tạo ngẫu nhiên và các nút điều khiển.
-- [ ] Cài đặt Bubble Sort, Insertion Sort, Merge Sort, Quick Sort và Heap Sort.
-- [ ] Kiểm thử toàn bộ website và hoàn thiện báo cáo đồ án.
+## 10. Kiểm thử
 
----
+File [`SortingVisualizer.http`](SortingVisualizer/SortingVisualizer/SortingVisualizer.http) cung cấp **59 request kiểm thử** với kết quả mong đợi được ghi trong comment.
 
-## 📷 Giao diện chương trình
+| Nhóm | Số lượng | Kết quả mong đợi |
+| --- | ---: | --- |
+| Selection Sort | 9 | HTTP 200 và mảng đúng thứ tự |
+| Bubble Sort | 9 | HTTP 200 và mảng đúng thứ tự |
+| Insertion Sort | 9 | HTTP 200 và mảng đúng thứ tự |
+| Merge Sort | 9 | HTTP 200 và mảng đúng thứ tự |
+| Quick Sort | 9 | HTTP 200 và mảng đúng thứ tự |
+| Heap Sort | 9 | HTTP 200 và mảng đúng thứ tự |
+| Dữ liệu không hợp lệ | 5 | HTTP 400 |
+| **Tổng cộng** | **59** | **54 request hợp lệ, 5 request lỗi dự kiến** |
 
-_Ảnh chụp màn hình và GIF mô phỏng sẽ được bổ sung khi có phiên bản website chạy thực tế._
+Các trường hợp bao gồm mảng chẵn/lẻ, tăng/giảm, mảng rỗng, một phần tử, số trùng, số âm và số 0, mảng đã có thứ tự, các giá trị bằng nhau, null, thuật toán/chiều không hợp lệ, 11 phần tử và sai kiểu dữ liệu.
 
----
+Để chạy: khởi động profile HTTPS, mở file `.http` trong Visual Studio, kiểm tra `@SortingVisualizer_HostAddress = https://localhost:7155` và chọn **Send Request** tại từng trường hợp. Đối chiếu mã HTTP, `sorted`, `steps` và `statistics` với kết quả mong đợi. Đây là bộ request kiểm thử thủ công, không phải một bộ unit test tự động.
 
-## 📚 Tài liệu tham khảo tiêu biểu
+### Kiểm thử giao diện đề xuất trước khi nộp
+
+- Chạy cả sáu thuật toán ở hai chiều, với số âm, giá trị trùng và số nguyên biên.
+- Kiểm tra nhập dữ liệu, tạo ngẫu nhiên, bước trước/sau, thanh tiến trình, đặt lại và tốc độ.
+- Kiểm tra key, buffer, pivot, con trỏ, cây Heap, Neon Glow và Completion Wave.
+- Kiểm tra Light/Dark Mode, kích thước cửa sổ và lỗi API khi mất kết nối hoặc hủy yêu cầu.
+
+## 11. Tài liệu tham khảo
 
 - [MIT OpenCourseWare — Introduction to Algorithms (6.006)](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/)
 - [Princeton — Algorithms, 4th Edition](https://algs4.cs.princeton.edu/home/)
@@ -355,24 +346,24 @@ _Ảnh chụp màn hình và GIF mô phỏng sẽ được bổ sung khi có phi
 - [Microsoft Learn — ASP.NET Core Web API](https://learn.microsoft.com/en-us/aspnet/core/web-api/)
 - [Microsoft Learn — Static files in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files)
 - [MDN Web Docs — Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [MDN Web Docs — AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
+- [MDN Web Docs — Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API)
 
----
+## 12. Thông tin đồ án
 
-## 👨‍🎓 Thông tin đồ án
-
-| Thông tin                | Chi tiết                                                              |
-| :----------------------- | :-------------------------------------------------------------------- |
-| **Đề tài**               | Mô phỏng hoạt động của một số giải thuật sắp xếp trên màn hình đồ họa |
-| **Sinh viên thực hiện**  | **Phan Lập Công**                                                     |
-| **Mã số sinh viên**      | 66130353                                                              |
-| **Lớp**                  | 66.CNPM                                                               |
-| **Giảng viên hướng dẫn** | TS. Nguyễn Đình Hưng                                                  |
-| **Đơn vị**               | Khoa Công nghệ Thông tin – Trường Đại học Nha Trang                   |
-| **Thời điểm báo cáo**    | 2026                                                                  |
+| Thông tin | Chi tiết |
+| --- | --- |
+| Đề tài | Mô phỏng hoạt động của một số giải thuật sắp xếp trên màn hình đồ họa |
+| Sinh viên thực hiện | **Phan Lập Công** |
+| MSSV | 66130353 |
+| Lớp | 66.CNPM |
+| Giảng viên hướng dẫn | TS. Nguyễn Đình Hưng |
+| Đơn vị | Khoa Công nghệ Thông tin – Trường Đại học Nha Trang |
+| Năm thực hiện | 2026 |
 
 ---
 
 <div align="center">
-  <p><strong>📘 ĐỒ ÁN CƠ SỞ NGÀNH · NHA TRANG UNIVERSITY</strong></p>
-  <p><em>Trực quan hóa thuật toán — giúp việc học trở nên dễ hiểu hơn qua từng bước xử lý.</em></p>
+  <p><strong>SORTING VISUALIZER · NHA TRANG UNIVERSITY</strong></p>
+  <p><em>Đồ án cơ sở ngành — Trực quan hóa thuật toán, hiểu rõ từng bước xử lý.</em></p>
 </div>
