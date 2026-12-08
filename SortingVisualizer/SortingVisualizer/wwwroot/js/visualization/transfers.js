@@ -1,7 +1,54 @@
 import { renderPointers, renderRange } from "./pointers.js";
+import { isValidIndex } from "../utils.js";
+import { getBarGeometry } from "./bars.js";
+
+// Cấu hình animation di chuyển
+const TRANSFER_OPTIONS = {
+    delay: 180,
+    duration: 520,
+    easing: "cubic-bezier(.22, 1, .36, 1)",
+    fill: "forwards"
+};
 
 // Quản lý animation di chuyển Key và Buffer.
 // Trạng thái animation được chia sẻ với Visualizer qua tham số view.
+// ======================================================================
+// Quản lý và hoàn thành animation di chuyển
+function trackFlight(view, frameIndex, ghost, animation) {
+
+    // Đồng bộ tốc độ mô phỏng
+    animation.playbackRate = view.speed;
+
+    // Lưu animation hiện tại
+    const flight = {
+        index: frameIndex,
+        ghost,
+        animation
+    };
+
+    view.copyFlight = flight;
+
+    animation.finished.then(() => {
+
+        // Bỏ qua nếu animation đã bị hủy
+        if (view.copyFlight !== flight) {
+            return;
+        }
+
+        view.copyFlight = null;
+
+        ghost.remove();
+        animation.cancel();
+
+        // Hiển thị trạng thái chính thức
+        view.renderFrame(frameIndex, false);
+
+    }, () => {
+        // Animation đã bị hủy
+    });
+
+    return true;
+}
 
 // ==================== HỦY ANIMATION SAO CHÉP ====================
 
@@ -60,9 +107,7 @@ export function animateCopy(view, frameIndex) {
 
 
     // Kiểm tra dữ liệu hợp lệ
-    if (!Number.isInteger(targetIndex) ||
-        targetIndex < 0 ||
-        targetIndex >= n ||
+    if (!isValidIndex(targetIndex, n) ||
         !Number.isInteger(value)) {
 
         return false;
@@ -143,17 +188,11 @@ export function animateCopy(view, frameIndex) {
         barsRect.width / n;
 
 
-    // Tính chiều cao của giá trị mới
-    const heightPercent = Math.max(
-        2,
-        Math.abs(value) / view.span * 84
-    );
-
-
-    // Tính vị trí phía trên của cột đích
-    const topPercent = value >= 0
-        ? view.zeroPosition - heightPercent
-        : view.zeroPosition;
+    // Tính chiều cao và vị trí của giá trị mới
+    const {
+        height: heightPercent,
+        top: topPercent
+    } = getBarGeometry(view, value);
 
 
     // Tọa độ giữa cột sau khi sao chép
@@ -225,71 +264,10 @@ export function animateCopy(view, frameIndex) {
                 opacity: 1
             }
         ],
-
-        {
-            // Chờ để người xem thấy ô nguồn màu vàng
-            delay: 180,
-
-            // Thời gian bản sao di chuyển
-            duration: 520,
-
-            easing:
-                "cubic-bezier(.22, 1, .36, 1)",
-
-            fill: "forwards"
-        }
+        TRANSFER_OPTIONS
     );
 
-
-    // Đồng bộ tốc độ với bộ điều khiển
-    animation.playbackRate = view.speed;
-
-
-    // Lưu animation hiện tại
-    const flight = {
-
-        index: frameIndex,
-
-        ghost: ghost,
-
-        animation: animation
-    };
-
-    view.copyFlight = flight;
-
-
-    // ---------- GIAI ĐOẠN 4: CẬP NHẬT MẢNG CHÍNH ----------
-
-    animation.finished.then(() => {
-
-        // Bỏ qua nếu animation đã bị hủy
-        if (view.copyFlight !== flight) {
-
-            return;
-        }
-
-        view.copyFlight = null;
-
-        // Xóa bản sao sau khi đến đích
-        ghost.remove();
-
-        animation.cancel();
-
-
-        // Cập nhật giá trị và tô vàng cột đích
-        // Không tạo thêm animation hoán đổi
-        view.renderFrame(
-            frameIndex,
-            false
-        );
-
-    }, () => {
-
-        // Animation bị hủy khi người dùng
-        // chuyển bước hoặc thay đổi dữ liệu
-    });
-
-    return true;
+    return trackFlight(view, frameIndex, ghost, animation);
 }
 
 
@@ -319,9 +297,7 @@ export function animateMove(view, frameIndex) {
 
 
     // Kiểm tra dữ liệu hợp lệ
-    if (!Number.isInteger(sourceIndex) ||
-        sourceIndex < 0 ||
-        sourceIndex >= n ||
+    if (!isValidIndex(sourceIndex, n) ||
         targetIndex < 0 ||
         !Number.isInteger(value)) {
 
@@ -489,74 +465,10 @@ export function animateMove(view, frameIndex) {
                 opacity: 1
             }
         ],
-
-        {
-            // Chờ để quan sát phần tử được chọn
-            delay: 180,
-
-            // Thời gian di chuyển
-            duration: 520,
-
-            // Hiệu ứng chuyển động mượt
-            easing:
-                "cubic-bezier(.22, 1, .36, 1)",
-
-            fill: "forwards"
-        }
+        TRANSFER_OPTIONS
     );
 
-
-    // Đồng bộ với tốc độ mô phỏng
-    animation.playbackRate = view.speed;
-
-
-    // Dùng chung cơ chế quản lý animation copy
-    const flight = {
-
-        index: frameIndex,
-
-        ghost: ghost,
-
-        animation: animation
-    };
-
-    view.copyFlight = flight;
-
-
-    // ---------- GIAI ĐOẠN 5: HOÀN THÀNH ----------
-
-    animation.finished.then(() => {
-
-        // Bỏ qua nếu animation đã bị hủy
-        if (view.copyFlight !== flight) {
-
-            return;
-        }
-
-
-        // Xóa trạng thái animation
-        view.copyFlight = null;
-
-
-        // Xóa bản sao khi đã đến buffer
-        ghost.remove();
-
-        animation.cancel();
-
-
-        // Hiển thị giá trị chính thức trong buffer
-        view.renderFrame(
-            frameIndex,
-            false
-        );
-
-    }, () => {
-
-        // Animation bị hủy khi người dùng
-        // chuyển bước hoặc thay đổi dữ liệu
-    });
-
-    return true;
+    return trackFlight(view, frameIndex, ghost, animation);
 }
 
 
@@ -593,9 +505,7 @@ export function animateKeyTransfer(view, frameIndex) {
 
     // Kiểm tra dữ liệu hợp lệ
     if (!Number.isInteger(value) ||
-        !Number.isInteger(index) ||
-        index < 0 ||
-        index >= n ||
+        !isValidIndex(index, n) ||
         !previousStep) {
 
         return false;
@@ -668,17 +578,11 @@ export function animateKeyTransfer(view, frameIndex) {
     }
 
 
-    // Tính chiều cao cột tương ứng với key
-    const heightPercent = Math.max(
-        2,
-        Math.abs(value) / view.span * 84
-    );
-
-
-    // Tính vị trí phía trên của cột
-    const topPercent = value >= 0
-        ? view.zeroPosition - heightPercent
-        : view.zeroPosition;
+    // Tính chiều cao và vị trí cột tương ứng với key
+    const {
+        height: heightPercent,
+        top: topPercent
+    } = getBarGeometry(view, value);
 
 
     // Tọa độ của key trong mảng chính
@@ -803,68 +707,10 @@ export function animateKeyTransfer(view, frameIndex) {
         ],
 
         {
-            // Đánh dấu key trước khi di chuyển
-            delay: 180,
-
-            // Thời gian di chuyển
-            duration: 520,
-
-            easing:
-                "cubic-bezier(.22, 1, .36, 1)",
-
-            // Giữ phần tử hiển thị trong lúc chờ
+            ...TRANSFER_OPTIONS, //dấu "..."sao chép toàn bộ thuộc tính của TRANSFER_OPTIONS sang một đối tượng mới, sau đó ghi đè riêng thuộc tính fill
             fill: "both"
         }
     );
-
-
-    // Đồng bộ tốc độ mô phỏng
-    animation.playbackRate = view.speed;
-
-
-    // Dùng chung bộ quản lý animation
-    const flight = {
-
-        index: frameIndex,
-
-        ghost: ghost,
-
-        animation: animation
-    };
-
-    view.copyFlight = flight;
-
-
-    // ---------- HOÀN THÀNH ANIMATION ----------
-
-    animation.finished.then(() => {
-
-        // Bỏ qua nếu animation đã bị hủy
-        if (view.copyFlight !== flight) {
-
-            return;
-        }
-
-        view.copyFlight = null;
-
-
-        // Xóa phần tử di chuyển
-        ghost.remove();
-
-        animation.cancel();
-
-
-        // Hiển thị trạng thái chính thức
-        view.renderFrame(
-            frameIndex,
-            false
-        );
-
-    }, () => {
-
-        // Animation bị hủy khi tua,
-        // đặt lại hoặc thay đổi thuật toán
-    });
-
-    return true;
+    
+    return trackFlight(view, frameIndex, ghost, animation);
 }

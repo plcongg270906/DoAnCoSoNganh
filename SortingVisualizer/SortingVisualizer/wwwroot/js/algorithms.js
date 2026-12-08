@@ -497,29 +497,23 @@ export function getHighlightedLines(
 
         if (type === "swap") {
 
-            // Phép đưa gốc về cuối Heap
-            // được ghi ngay trước bước sorted.
             if (nextStep) {
 
                 type = nextStep.type === "sorted"
                     ? "swap-extract"
                     : "swap-heapify";
 
+            } else {
+
+                // Tô cả hai vị trí nếu chưa có bước tiếp theo
                 return algorithms.heap.code.flatMap(
                     (row, i) =>
-                        row.types.includes(type) ? [i] : []
+                        row.types.some(
+                            t => t === "swap-heapify" ||
+                                t === "swap-extract"
+                        ) ? [i] : []
                 );
             }
-
-            // Nếu chưa có thông tin bước tiếp theo,
-            // tô cả hai vị trí hoán đổi có thể xảy ra.
-            return algorithms.heap.code.flatMap(
-                (row, i) =>
-                    row.types.some(
-                        t => t === "swap-heapify" ||
-                            t === "swap-extract"
-                    ) ? [i] : []
-            );
         }
     }
 

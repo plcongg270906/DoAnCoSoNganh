@@ -9,11 +9,7 @@ const API_URL = "/api/sort";
 export async function sortArray(algorithm, values, order, signal) {
 
     // Tạo đối tượng dữ liệu gửi đến Backend
-    const request = {
-        algorithm: algorithm,
-        values: values,
-        order: order
-    };
+    const request = { algorithm, values, order };
 
     let response;
 
@@ -30,7 +26,7 @@ export async function sortArray(algorithm, values, order, signal) {
 
             body: JSON.stringify(request),
 
-            signal: signal
+            signal
         });
 
     } catch (error) {

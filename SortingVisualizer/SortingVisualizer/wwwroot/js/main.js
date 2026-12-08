@@ -219,16 +219,8 @@ function selectAlgorithm(key) {
     // Hiển thị mã nguồn C#
     renderCode(info.code);
 
-
-    // Cập nhật trạng thái
-    $("simulation-status").textContent =
-        "Sẵn sàng";
-
     $("step-description").textContent =
         `Đã chọn ${info.name}. Hãy nhập và áp dụng dữ liệu.`;
-
-    // Ẩn thông báo lỗi
-    $("input-error").hidden = true;
 }
 
 
@@ -599,16 +591,8 @@ $("sort-form").addEventListener("submit", async event => {
         // Chuẩn bị các frame và tạo các cột
         visualizer.load(sortResult);
 
-        // Lấy tốc độ đang được chọn
-        const speed = Number(
-            $("speed-select").value
-        );
-
-        // Đồng bộ tốc độ animation
-        visualizer.setSpeed(speed);
-
-        // Đồng bộ tốc độ chuyển bước
-        player.setSpeed(speed);
+        // Đồng bộ tốc độ mô phỏng
+        updateSpeed();
 
         // Nạp tổng số bước cho bộ điều khiển
         player.load(sortResult.steps.length);
@@ -654,21 +638,11 @@ $("sort-form").addEventListener("submit", async event => {
 // ==================== THEO DÕI THAY ĐỔI DỮ LIỆU ====================
 
 // Khi người dùng sửa mảng
-$("array-input").addEventListener("input", () => {
-
-    invalidateSortResult();
-
-    $("step-count").textContent = "0 / 0";
-});
+$("array-input").addEventListener("input", invalidateSortResult);
 
 
 // Khi người dùng đổi chiều sắp xếp
-$("sort-order").addEventListener("change", () => {
-
-    invalidateSortResult();
-
-    $("step-count").textContent = "0 / 0";
-});
+$("sort-order").addEventListener("change", invalidateSortResult);
 
 // Ghi rõ đây là mã nguồn C# đã được rút gọn
 document.querySelector(".code-panel h2").textContent =
@@ -1065,18 +1039,18 @@ $("progress-slider").addEventListener("input", () => {
 
 // ==================== ĐIỀU CHỈNH TỐC ĐỘ ====================
 
-$("speed-select").addEventListener("change", () => {
+// Đồng bộ tốc độ mô phỏng
+function updateSpeed() {
 
-    const speed = Number(
-        $("speed-select").value
-    );
+    const speed = Number($("speed-select").value);
 
-    // Thay đổi tốc độ chuyển động
     visualizer.setSpeed(speed);
 
-    // Thay đổi tốc độ chuyển bước
     player.setSpeed(speed);
-});
+}
+
+// Theo dõi thay đổi tốc độ
+$("speed-select").addEventListener("change", updateSpeed);
 
 
 // ==================== KHỞI CHẠY ====================

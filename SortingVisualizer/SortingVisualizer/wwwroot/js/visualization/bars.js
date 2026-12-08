@@ -167,6 +167,21 @@ export function getBarClass(view, step, index) {
 
 // ==================== TÍNH VỊ TRÍ CỘT ====================
 
+// Tính chiều cao và vị trí cột
+export function getBarGeometry(view, value) {
+
+    const height = Math.max(
+        2,
+        Math.abs(value) / view.span * 84
+    );
+
+    const top = value >= 0
+        ? view.zeroPosition - height
+        : view.zeroPosition;
+
+    return { height, top };
+}
+
 function positionBar(view, bar, index, value) {
 
     const n = view.original.length;
@@ -185,18 +200,8 @@ function positionBar(view, bar, index, value) {
         `translateX(${index * 125}%)`;
 
 
-    // Tính chiều cao theo độ lớn giá trị
-    const height = Math.max(
-        2,
-        Math.abs(value) / view.span * 84
-    );
-
-
-    // Số dương nằm phía trên trục 0
-    // Số âm nằm phía dưới trục 0
-    const top = value >= 0
-        ? view.zeroPosition - height
-        : view.zeroPosition;
+    // Tính chiều cao và vị trí cột
+    const { height, top } = getBarGeometry(view, value);
 
     bar.style.top = `${top}%`;
 

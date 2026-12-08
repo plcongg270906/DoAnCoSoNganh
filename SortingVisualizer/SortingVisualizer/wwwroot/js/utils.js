@@ -22,10 +22,7 @@ export function parseInteger(value, label = "Giá trị") {
     const number = Number(text);
 
     // Kiểm tra giới hạn kiểu int của C#
-    if (!Number.isInteger(number) ||
-        number < MIN_INT ||
-        number > MAX_INT) {
-
+    if (number < MIN_INT || number > MAX_INT) {
         throw new Error(
             `${label} vượt quá giới hạn số nguyên Int32.`
         );
@@ -131,4 +128,12 @@ export function generateRandomArray(size, min, max) {
 export function formatArray(values) {
 
     return values.join(", ");
+}
+
+// ==================== KIỂM TRA CHỈ SỐ CÓ PHẢI SỐ NGUYÊN VÀ NẰM TRONG PHẠM VI HỢP LỆ KHÔNG ====================
+
+export function isValidIndex(index, length) {
+    return Number.isInteger(index) &&
+        index >= 0 &&
+        index < length;
 }

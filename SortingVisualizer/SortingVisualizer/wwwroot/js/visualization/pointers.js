@@ -1,6 +1,8 @@
 // Quản lý con trỏ thuật toán và khung phạm vi xử lý.
 // Trạng thái hiển thị được chia sẻ với Visualizer qua tham số view.
 
+import { isValidIndex } from "../utils.js";
+
 // ==================== ĐẾM CON TRỎ TRÙNG VỊ TRÍ ====================
 
 export function getMaxPointerLanes(view, steps) {
@@ -17,10 +19,7 @@ export function getMaxPointerLanes(view, steps) {
 
         for (const index of Object.values(pointers)) {
 
-            if (!Number.isInteger(index) ||
-                index < 0 ||
-                index >= n) {
-
+            if (!isValidIndex(index, n)) {
                 continue;
             }
 
@@ -178,10 +177,7 @@ export function renderPointers(view, step, animate = true) {
     for (const [name, index] of entries) {
 
         // Kiểm tra vị trí hợp lệ
-        if (!Number.isInteger(index) ||
-            index < 0 ||
-            index >= n) {
-
+        if (!isValidIndex(index, n)) {
             continue;
         }
 
@@ -301,10 +297,7 @@ function getActiveRange(view, step) {
         const i = step.pointers?.i;
 
         // Kiểm tra vị trí hợp lệ
-        if (!Number.isInteger(i) ||
-            i < 0 ||
-            i >= n) {
-
+        if (!isValidIndex(i, n)) {
             return null;
         }
 

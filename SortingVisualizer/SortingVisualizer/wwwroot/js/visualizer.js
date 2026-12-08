@@ -17,6 +17,7 @@ import {
     renderPointers,
     renderRange
 } from "./visualization/pointers.js";
+import { isValidIndex } from "./utils.js";
 
 // ==================== KHỞI TẠO VISUALIZER ====================
 
@@ -267,9 +268,6 @@ export class Visualizer {
 
         // Tạo các cột duy nhất một lần
         createBars(this);
-
-        // Hiển thị trạng thái ban đầu
-        return this.render(0, false);
     }
 
 
@@ -283,10 +281,7 @@ export class Visualizer {
 
     renderFrame(frameIndex, animate = true) {
 
-        if (!Number.isInteger(frameIndex) ||
-            frameIndex < 0 ||
-            frameIndex >= this.frames.length) {
-
+        if (!isValidIndex(frameIndex, this.frames.length)) {
             return null;
         }
 
@@ -418,10 +413,7 @@ export class Visualizer {
     render(frameIndex, animate = true) {
 
         // Kiểm tra frame hợp lệ
-        if (!Number.isInteger(frameIndex) ||
-            frameIndex < 0 ||
-            frameIndex >= this.frames.length) {
-
+        if (!isValidIndex(frameIndex, this.frames.length)) {
             return null;
         }
 
